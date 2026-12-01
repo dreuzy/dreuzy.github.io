@@ -91,24 +91,10 @@
               }
             },
             {
-              "id": "articles-dans-des-revues-a-comite-de-lecture-articles-soumis-002",
-              "html": {
-                "fr": "J.-R. de Dreuzy, S. Leray, J. Marçais (2026), <a href=\"https://doi.org/10.5194/egusphere-2026-5201\" rel=\"noopener\" target=\"_blank\">PyAges v1.0: an extensible Python toolkit for inferring groundwater transit-time distributions from environmental tracers</a>. <span class=\"smallcaps\">Geoscientific Model Development</span>, soumis ; prépublication EGUsphere, 12 octobre 2026.",
-                "en": "J.-R. de Dreuzy, S. Leray, J. Marçais (2026), <a href=\"https://doi.org/10.5194/egusphere-2026-5201\" rel=\"noopener\" target=\"_blank\">PyAges v1.0: an extensible Python toolkit for inferring groundwater transit-time distributions from environmental tracers</a>. <span class=\"smallcaps\">Geoscientific Model Development</span>, submitted; EGUsphere preprint, 12 October 2026."
-              }
-            },
-            {
               "id": "articles-dans-des-revues-a-comite-de-lecture-articles-soumis-003",
               "html": {
                 "fr": "A. Rivière, J. Marçais, J.-R. de Dreuzy (among 104 authors), J. Gaillardet, I. Braud, Fostering interdisciplinary Critical Zone model development in the OZCAR French critical zone observatories network, prepared for <em>Hydrological Processes</em>.",
                 "en": "A. Rivière, J. Marçais, J.-R. de Dreuzy (among 104 authors), J. Gaillardet, I. Braud, Fostering interdisciplinary Critical Zone model development in the OZCAR French critical zone observatories network, prepared for <em>Hydrological Processes</em>."
-              }
-            },
-            {
-              "id": "articles-dans-des-revues-a-comite-de-lecture-articles-soumis-004",
-              "html": {
-                "fr": "F. Sergeant, E. le Carrer, P. Ebeling, C. Vautier, L. Aquilina, J.-R. de Dreuzy (2026), Nitrate removal in catchments is controlled by differences in transport time scales more than reactivity, soumis à <em>Hydrological Processes</em>.",
-                "en": "F. Sergeant, E. le Carrer, P. Ebeling, C. Vautier, L. Aquilina, J.-R. de Dreuzy (2026), Nitrate removal in catchments is controlled by differences in transport time scales more than reactivity, submitted to <em>Hydrological Processes</em>."
               }
             }
           ]
@@ -137,6 +123,20 @@
               "html": {
                 "fr": "C. Vautier, E. Le Carrer, A. Coche, J.-R. de Dreuzy, G. Pinay, Reading the aquifer in the stream: a unified framework to infer subsurface denitrification from low flow stream chemistry, <em>en révision à Journal of Hydrology</em>.",
                 "en": "C. Vautier, E. Le Carrer, A. Coche, J.-R. de Dreuzy, G. Pinay, Reading the aquifer in the stream: a unified framework to infer subsurface denitrification from low flow stream chemistry, <em>under revision at Journal of Hydrology</em>."
+              }
+            },
+            {
+              "id": "articles-dans-des-revues-a-comite-de-lecture-articles-soumis-002",
+              "html": {
+                "fr": "J.-R. de Dreuzy, S. Leray, J. Marçais (2026), <a href=\"https://doi.org/10.5194/egusphere-2026-5201\" rel=\"noopener\" target=\"_blank\">PyAges v1.0: an extensible Python toolkit for inferring groundwater transit-time distributions from environmental tracers</a>. <span class=\"smallcaps\">Geoscientific Model Development</span>, en révision ; prépublication EGUsphere, 12 octobre 2026.",
+                "en": "J.-R. de Dreuzy, S. Leray, J. Marçais (2026), <a href=\"https://doi.org/10.5194/egusphere-2026-5201\" rel=\"noopener\" target=\"_blank\">PyAges v1.0: an extensible Python toolkit for inferring groundwater transit-time distributions from environmental tracers</a>. <span class=\"smallcaps\">Geoscientific Model Development</span>, under revision; EGUsphere preprint, 12 October 2026."
+              }
+            },
+            {
+              "id": "articles-dans-des-revues-a-comite-de-lecture-articles-soumis-004",
+              "html": {
+                "fr": "F. Sergeant, E. le Carrer, P. Ebeling, C. Vautier, L. Aquilina, J.-R. de Dreuzy (2026), Nitrate removal in catchments is controlled by differences in transport time scales more than reactivity, en révision à <em>Hydrological Processes</em>.",
+                "en": "F. Sergeant, E. le Carrer, P. Ebeling, C. Vautier, L. Aquilina, J.-R. de Dreuzy (2026), Nitrate removal in catchments is controlled by differences in transport time scales more than reactivity, under revision at <em>Hydrological Processes</em>."
               }
             }
           ]
