@@ -1755,6 +1755,13 @@
               }
             },
             {
+              "id": "abstracts-de-colloques-entries-257",
+              "html": {
+                "fr": "C. Le Traon, J. Gaillardet, L. Ma, J.-R. de Dreuzy, P. Davy, P. Sak, T. Le Borgne, <a class=\"bib-link\" href=\"https://www.goldschmidt.info//abstracts/abstractView?id=2019004210\">Enhanced Chemical Weathering by Subsurface Flow Below Knickpoints</a>, Goldschmidt Conference 2019, Barcelona, Spain, 18–23 August 2019.",
+                "en": "C. Le Traon, J. Gaillardet, L. Ma, J.-R. de Dreuzy, P. Davy, P. Sak, T. Le Borgne, <a class=\"bib-link\" href=\"https://www.goldschmidt.info//abstracts/abstractView?id=2019004210\">Enhanced Chemical Weathering by Subsurface Flow Below Knickpoints</a>, Goldschmidt Conference 2019, Barcelona, Spain, 18–23 August 2019."
+              }
+            },
+            {
               "id": "abstracts-de-colloques-entries-073",
               "html": {
                 "fr": "Q. Courtois, J.-R. de Dreuzy, L. Longuevergne, C. Le Traon, F. Habets, J. Marçais, <a class=\"bib-link\" href=\"https://easychair.org/smart-program/CMWR2018/index.html\">A regional-scale hillslope aggregating watershed model: application over Brittany</a>, XXII International Conference on Computational Methods in Water Resources (CMWR 2018), Saint-Malo, France, 4–8 June 2018.",
@@ -1890,8 +1897,8 @@
             {
               "id": "abstracts-de-colloques-entries-092",
               "html": {
-                "fr": "Q. Courtois, J.-R. de Dreuzy, L. Longuevergne, J. Marçais, C. L. Traon, F. Habets, <a class=\"bib-link\" href=\"https://hal.science/insu-01768403\">Shallow aquifer modeling by disaggregating regional scale systems to simple hillslopes under Boussinesq approximation</a>, EGU General Assembly 2018, Vienna, Austria, 8–13 April 2018, EGU2018-18925.",
-                "en": "Q. Courtois, J.-R. de Dreuzy, L. Longuevergne, J. Marçais, C. L. Traon, F. Habets, <a class=\"bib-link\" href=\"https://hal.science/insu-01768403\">Shallow aquifer modeling by disaggregating regional scale systems to simple hillslopes under Boussinesq approximation</a>, EGU General Assembly 2018, Vienna, Austria, 8–13 April 2018, EGU2018-18925."
+                "fr": "Q. Courtois, J.-R. de Dreuzy, L. Longuevergne, J. Marçais, C. Le Traon, F. Habets, <a class=\"bib-link\" href=\"https://hal.science/insu-01768403\">Shallow aquifer modeling by disaggregating regional scale systems to simple hillslopes under Boussinesq approximation</a>, EGU General Assembly 2018, Vienna, Austria, 8–13 April 2018, EGU2018-18925.",
+                "en": "Q. Courtois, J.-R. de Dreuzy, L. Longuevergne, J. Marçais, C. Le Traon, F. Habets, <a class=\"bib-link\" href=\"https://hal.science/insu-01768403\">Shallow aquifer modeling by disaggregating regional scale systems to simple hillslopes under Boussinesq approximation</a>, EGU General Assembly 2018, Vienna, Austria, 8–13 April 2018, EGU2018-18925."
               }
             },
             {
