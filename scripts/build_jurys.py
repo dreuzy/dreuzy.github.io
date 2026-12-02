@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the bilingual committee inventory from its single JSON source."""
+"""Render the bilingual committee and doctoral supervision inventory."""
 import argparse
 import html
 import json
@@ -16,11 +16,15 @@ escape = html.escape
 
 def validate(data):
     ids = set()
-    for entry in data["entries"]:
+    for entry in data["entries"] + data["supervision"]:
         identifier = entry["id"]
         assert re.fullmatch(r"[a-z0-9-]+", identifier) and identifier not in ids, identifier
         ids.add(identifier)
-        assert entry["type"] in ("hdr", "phd"), identifier
+        if "status" in entry:
+            assert entry["status"] in ("defended", "ongoing", "historical"), identifier
+            assert entry["title_kind"] in ("title", "topic"), identifier
+        else:
+            assert entry["type"] in ("hdr", "phd"), identifier
         assert isinstance(entry["year"], int), identifier
         assert entry["basis"] in ("activity_records", "public"), identifier
         for key in ("name", "institution", "title"):
@@ -36,39 +40,62 @@ def validate(data):
                 assert entry["source_kind"] == "cv" and entry["basis"] == "activity_records", identifier
 
 
+def ordered(entries):
+    # Stable descending chronological order, then ascending stable identifier.
+    return sorted(sorted(entries, key=lambda e: e["id"]),
+                  key=lambda e: (e["year"], e.get("date") or ""), reverse=True)
+
+
 def render(data, lang):
     labels = data["labels"][lang]
-    groups = {
-        kind: sorted(
-            (entry for entry in data["entries"] if entry["type"] == kind),
-            key=lambda entry: (-entry["year"], entry["id"]),
-        )
-        for kind in ("hdr", "phd")
-    }
-    lines = [
-        "<!-- BEGIN JURYS -->",
-        f'<p class="lead">{escape(labels["lead"])}</p>',
-        f'<p>{len(groups["hdr"])} {escape(labels["hdr_count"])} · {len(groups["phd"])} {escape(labels["phd_count"])}</p>',
-        f'<p>{escape(labels["note"])}</p>',
-    ]
-    for kind, entries in groups.items():
-        lines.extend([f'<section class="section-block" id="{kind}">', f"<h2>{escape(labels[kind])}</h2>"])
-        for entry in entries:
-            link = ""
-            if entry["url"]:
-                link = (
-                    f' · <a href="{escape(entry["url"])}" rel="noopener" target="_blank">'
-                    f'{escape(labels["sources"][entry["source_kind"]])}</a>'
-                )
-            lines.append(
-                f'<div class="people-entry" id="jury-{entry["id"]}">'
-                f'<div class="name">{entry["year"]} — {escape(entry["name"])}</div>'
-                f'<div class="topic"><em>{escape(entry["title"])}</em></div>'
-                f'<div class="position">{escape(entry["institution"])} — '
-                f'{escape(labels["roles"][entry["role"]])}{link}</div></div>'
+    lines = ["<!-- BEGIN JURYS -->"]
+
+    def render_entry(entry, supervision=False):
+        year = str(entry["year"])
+        if supervision and entry["status"] == "ongoing":
+            year += "–"
+        if supervision and entry.get("period"):
+            year = entry["period"]
+        link = ""
+        if entry["url"]:
+            link = (
+                f' · <a href="{escape(entry["url"])}" rel="noopener" target="_blank">'
+                f'{escape(labels["sources"][entry["source_kind"]])}</a>'
             )
+        prefix = escape(labels["topic"]) if supervision and entry["title_kind"] == "topic" else ""
+        collaborators = ""
+        if supervision and entry.get("collaborators"):
+            collaborators = f'<div class="supervision">{escape(labels["collaborators"])}{escape(entry["collaborators"])}</div>'
+        caveat = ""
+        if supervision and entry["status"] == "historical":
+            caveat = f'<div class="position">{escape(labels["historical_note"])}</div>'
+        anchor_prefix = "supervision" if supervision else "jury"
+        return (
+            f'<div class="people-entry" id="{anchor_prefix}-{entry["id"]}">'
+            f'<div class="name">{year} — {escape(entry["name"])}</div>'
+            f'<div class="topic">{prefix}<em>{escape(entry["title"])}</em></div>'
+            f'<div class="position">{escape(entry["institution"])} — '
+            f'{escape(labels["roles"][entry["role"]])}{link}</div>{collaborators}{caveat}</div>'
+        )
+
+    for kind in ("hdr", "phd"):
+        lines.extend([f'<section class="section-block" id="{kind}">', f"<h2>{escape(labels[kind])}</h2>"])
+        for entry in ordered(e for e in data["entries"] if e["type"] == kind):
+            lines.append(render_entry(entry))
         lines.append("</section>")
-    lines.extend([f'<p class="backlink"><a href="cv.html">{escape(labels["back"])}</a></p>', "<!-- END JURYS -->"])
+    lines.extend(['<section class="section-block" id="supervision">', f'<h2>{escape(labels["supervision"])}</h2>'])
+    for status in ("defended", "ongoing", "historical"):
+        entries = ordered(e for e in data["supervision"] if e["status"] == status)
+        if not entries:
+            continue
+        lines.append(f'<h3 id="{status}">{escape(labels[status])}</h3>')
+        for entry in entries:
+            lines.append(render_entry(entry, True))
+    team = "equipe.html" if lang == "fr" else "team.html"
+    lines.extend([f'<p class="backlink"><a href="{team}">{escape(labels["team"])}</a></p>',
+                  "</section>", f'<p>{escape(labels["note"])}</p>',
+                  f'<p class="backlink"><a href="cv.html">{escape(labels["back"])}</a></p>',
+                  "<!-- END JURYS -->"])
     return "\n".join(lines)
 
 

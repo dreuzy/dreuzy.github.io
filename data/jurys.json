@@ -1,12 +1,12 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "labels": {
     "fr": {
       "heading": "Jurys de thèse et d’HDR",
       "lead": "Participations aux jurys de doctorat et d’habilitation à diriger des recherches, hors direction et codirection de thèse.",
-      "note": "Inventaire évolutif établi à partir de mes dossiers d’activités et de sources publiques. L’année est celle indiquée dans ces dossiers ou dans les sources consultées. Un avis de soutenance atteste une participation annoncée ; une notice documentaire ne confirme pas nécessairement le rôle dans le jury. Les références sans lien proviennent des dossiers d’activités.",
+      "note": "Inventaire établi à partir de mes dossiers d’activités et de sources publiques. Les avis documentent les participations annoncées et les notices les références bibliographiques ; en l’absence de titre définitif identifié, le sujet est indiqué.",
       "hdr": "Habilitations à diriger des recherches (HDR)",
-      "phd": "Doctorats",
+      "phd": "Jurys de doctorat hors direction et codirection",
       "hdr_count": "jurys d’HDR",
       "phd_count": "jurys de doctorat",
       "roles": {
@@ -14,21 +14,33 @@
         "examiner": "Examinateur",
         "external": "Examinateur externe",
         "chair": "Président du jury",
-        "member": "Membre du jury"
+        "member": "Membre du jury",
+        "director": "Direction de thèse",
+        "codirector": "Codirection",
+        "supervision": "Encadrement",
+        "cosupervision": "Codirection ou co-encadrement"
       },
       "sources": {
         "jury": "Jury / manuscrit",
         "announcement": "Avis de soutenance",
         "record": "Notice documentaire"
       },
-      "back": "Retour au CV"
+      "back": "Retour au CV",
+      "supervision": "Direction, codirection et encadrement de thèses",
+      "defended": "Thèses soutenues",
+      "ongoing": "Thèses en cours",
+      "historical": "Encadrements historiques à documenter",
+      "topic": "Sujet : ",
+      "collaborators": "Avec : ",
+      "historical_note": "Période d’encadrement ; date de soutenance à confirmer.",
+      "team": "Doctorants et anciens doctorants"
     },
     "en": {
       "heading": "Doctoral and HDR committees",
       "lead": "Membership of doctoral and habilitation (HDR) examination committees, excluding theses supervised or co-supervised.",
-      "note": "An evolving inventory based on my activity records and public sources. Years follow the activity records or sources consulted. A defence announcement documents announced participation; a bibliographic record does not necessarily confirm the committee role. Entries without links come from the activity records.",
+      "note": "Inventory based on my activity records and public sources. Announcements document planned participation and records document bibliographic details; where a final title has not been identified, the research topic is given.",
       "hdr": "Habilitation to supervise research (HDR)",
-      "phd": "Doctoral theses",
+      "phd": "Doctoral committees excluding thesis supervision",
       "hdr_count": "HDR committees",
       "phd_count": "doctoral committees",
       "roles": {
@@ -36,14 +48,26 @@
         "examiner": "Examiner",
         "external": "External examiner",
         "chair": "Committee chair",
-        "member": "Committee member"
+        "member": "Committee member",
+        "director": "Thesis supervisor",
+        "codirector": "Co-supervisor (formal direction)",
+        "supervision": "Doctoral supervision",
+        "cosupervision": "Co-supervision"
       },
       "sources": {
         "jury": "Committee / manuscript",
         "announcement": "Defence announcement",
         "record": "Bibliographic record"
       },
-      "back": "Back to CV"
+      "back": "Back to CV",
+      "supervision": "Doctoral supervision and co-supervision",
+      "defended": "Completed doctoral theses",
+      "ongoing": "Current doctoral projects",
+      "historical": "Historical supervision to document",
+      "topic": "Research topic: ",
+      "collaborators": "With: ",
+      "historical_note": "Supervision period; defence date to be confirmed.",
+      "team": "Current and former PhD students"
     }
   },
   "entries": [
@@ -57,7 +81,8 @@
       "title": "Hydrogéologie des aquifères volcaniques de Martinique et de Mayotte",
       "source_kind": "announcement",
       "url": "https://www.ipsl.fr/agenda/archives-soutenances/hydrogeologie-des-aquiferes-volcaniques-de-martinique-et-de-mayotte/",
-      "basis": "activity_records"
+      "basis": "activity_records",
+      "date": "2026-01-09"
     },
     {
       "id": "pryet",
@@ -81,7 +106,8 @@
       "title": "Aquifères fracturés et karstiques : de l’observation à la modélisation",
       "source_kind": "jury",
       "url": "https://www.g-eau.fr/index.php/fr/productions/hdr/item/1541-2024-aquiferes-fractures-et-karstiques-de-l-observation-a-la-modelisation-jc-marechal",
-      "basis": "public"
+      "basis": "public",
+      "date": "2024-05-24"
     },
     {
       "id": "dewandel",
@@ -153,7 +179,8 @@
       "title": "Caractérisation hydrodynamique des zones de failles en milieu carbonaté : application à l’aquifère du Lez",
       "source_kind": "announcement",
       "url": "https://www.hydrosciences.org/fr_fr/soutenance-de-these-aurelie-boura-16-decembre/",
-      "basis": "public"
+      "basis": "public",
+      "date": "2025-12-16"
     },
     {
       "id": "chidepudi",
@@ -225,7 +252,8 @@
       "title": "Impacts of physical and chemical non-equilibria on antibiotics transport in saturated porous media",
       "source_kind": "jury",
       "url": "https://theses.fr/2021ENCR0073.pdf",
-      "basis": "activity_records"
+      "basis": "activity_records",
+      "date": "2021-03-18"
     },
     {
       "id": "le-traon",
@@ -249,7 +277,8 @@
       "title": "Combinaison de la géostatistique et de simulations à base physique – application à la caractérisation de panaches de contaminants",
       "source_kind": "jury",
       "url": "https://cg.minesparis.psl.eu/bibliotheque/public/PANNECOUCKE_These_02530.pdf",
-      "basis": "activity_records"
+      "basis": "activity_records",
+      "date": "2020-10-08"
     },
     {
       "id": "simon",
@@ -297,7 +326,8 @@
       "title": "Modélisation à bases physiques de l’hydrologie de l’Arve à Chamonix et application à la prévision des crues",
       "source_kind": "jury",
       "url": "https://utheme.utoulouse.fr/files/original/83ee61226d8a473b285e5315eeac2b4655cae820.pdf",
-      "basis": "activity_records"
+      "basis": "activity_records",
+      "date": "2018-06-27"
     },
     {
       "id": "guillaumot",
@@ -393,7 +423,8 @@
       "title": "Modélisation du transport réactif dans les eaux souterraines : généralisation des méthodes ELLAM (Eulerian-Lagrangian Localized Adjoint Method)",
       "source_kind": "jury",
       "url": "https://theses.unistra.fr/search/notice/view/2012STRAH001?lightbox=true",
-      "basis": "activity_records"
+      "basis": "activity_records",
+      "date": "2012-05-31"
     },
     {
       "id": "haidar",
@@ -441,7 +472,8 @@
       "title": "Inversion conjointe des propriétés géométriques et hydrauliques d’un modèle stochastique de réservoirs faillés et fracturés",
       "source_kind": "jury",
       "url": "https://cg.minesparis.psl.eu/bibliotheque/public/VERSCHEURE_These_02180.pdf",
-      "basis": "activity_records"
+      "basis": "activity_records",
+      "date": "2010-12-16"
     },
     {
       "id": "bruyelle",
@@ -451,8 +483,386 @@
       "institution": "Université de Rennes 1",
       "role": "examiner",
       "title": "Modélisation inverse de l’écoulement en milieux poreux fracturés",
+      "source_kind": "record",
+      "url": "https://www.persee.fr/authority/1644703",
+      "basis": "activity_records"
+    }
+  ],
+  "supervision": [
+    {
+      "id": "cornette",
+      "status": "defended",
+      "year": 2022,
+      "date": "2022-12-16",
+      "name": "Nicolas Cornette",
+      "institution": "Université de Rennes 1",
+      "role": "codirector",
+      "collaborators": "Alexandre Boisson",
+      "title_kind": "title",
+      "title": "Caractérisation des propriétés hydrodynamiques à l’échelle des bassins versants dans un contexte de milieux de socle cristallin pour l’étude des impacts du changement climatique sur les ressources en eau",
+      "source_kind": "record",
+      "url": "https://www.creseb.fr/caracterisation-des-proprietes-hydrodynamiques-pour-letude-des-impacts-du-changement-climatique-sur-les-ressources-en-eau/",
+      "basis": "activity_records"
+    },
+    {
+      "id": "abherve",
+      "status": "defended",
+      "year": 2022,
+      "date": "2022-12-12",
+      "name": "Ronan Abhervé",
+      "institution": "Université de Rennes 1",
+      "role": "codirector",
+      "collaborators": "Luc Aquilina · Stéphane Louaisil",
+      "title_kind": "title",
+      "title": "Intégration du changement climatique dans la gestion de la ressource en eau : exemple du bassin rennais",
+      "source_kind": "record",
+      "url": "https://theses.fr/2022REN1B067",
+      "basis": "activity_records"
+    },
+    {
+      "id": "sallou",
+      "status": "defended",
+      "year": 2022,
+      "date": "2022-02-23",
+      "name": "June Sallou",
+      "institution": "Université de Rennes 1",
+      "role": "codirector",
+      "collaborators": "Johann Bourcier",
+      "title_kind": "title",
+      "title": "On reliability and flexibility of scientific software in environmental science: towards a systematic approach to support decision-making",
+      "source_kind": "record",
+      "url": "https://ori-oai-search.univ-rennes1.fr/search/notice/view/rennes1-ori-wf-1-16319?height=500&width=900",
+      "basis": "activity_records"
+    },
+    {
+      "id": "gauvain",
+      "status": "defended",
+      "year": 2022,
+      "date": null,
+      "name": "Alexandre Gauvain",
+      "institution": "Université de Rennes 1",
+      "role": "codirector",
+      "collaborators": "Luc Aquilina",
+      "title_kind": "title",
+      "title": "Intérêts de la modélisation des résurgences d’eaux souterraines pour la caractérisation des aquifères et la définition des zones inondables : application aux bassins versants côtiers sous l’effet du changement climatique",
+      "source_kind": "record",
+      "url": "https://www.persee.fr/authority/1652930",
+      "basis": "activity_records"
+    },
+    {
+      "id": "coche",
+      "status": "defended",
+      "year": 2021,
+      "date": null,
+      "name": "Alexandre Coche",
+      "institution": "Université de Rennes 1",
+      "role": "director",
+      "collaborators": "Alain Rapaport",
+      "title_kind": "title",
+      "title": "Modélisation de la dégradation bactérienne de solutés organiques dans les sols : impact couplé des traits biologiques bactériens, des répartitions spatiales et des processus de transport",
+      "source_kind": "record",
+      "url": "https://www.persee.fr/authority/1652930",
+      "basis": "activity_records"
+    },
+    {
+      "id": "courtois",
+      "status": "defended",
+      "year": 2019,
+      "date": null,
+      "name": "Quentin Courtois",
+      "institution": "Université de Rennes 1",
+      "role": "cosupervision",
+      "collaborators": "Laurent Longuevergne",
+      "title_kind": "title",
+      "title": "Ressources en eau et transferts de solutés dans les zones altérées superficielles des régions de socle",
+      "source_kind": "record",
+      "url": "https://www.researchgate.net/publication/341201108_Ressources_en_eau_et_transferts_de_solutes_dans_les_zones_alterees_superficielles_des_regions_de_socle",
+      "basis": "activity_records"
+    },
+    {
+      "id": "vautier",
+      "status": "defended",
+      "year": 2019,
+      "date": null,
+      "name": "Camille Vautier",
+      "institution": "Université de Rennes 1",
+      "role": "codirector",
+      "collaborators": "Gilles Pinay",
+      "title_kind": "title",
+      "title": "Caractérisation des facteurs contrôlant les concentrations en nitrates dans l’aquifère à partir de mesures en ruisseau",
+      "source_kind": "record",
+      "url": "https://www.persee.fr/authority/843267",
+      "basis": "activity_records"
+    },
+    {
+      "id": "marcais",
+      "status": "defended",
+      "year": 2018,
+      "date": null,
+      "name": "Jean Marçais",
+      "institution": "Université de Rennes 1",
+      "role": "codirector",
+      "collaborators": "Gilles Pinay",
+      "title_kind": "title",
+      "title": "Variabilités des temps de résidence de l’eau et du débit dans les rivières et les nappes phréatiques : implications sur la qualité de l’eau : inférence, modélisation et prédiction des temps de transit de l’eau dans les bassins versants",
+      "source_kind": "record",
+      "url": "https://www.persee.fr/authority/843267",
+      "basis": "activity_records"
+    },
+    {
+      "id": "kolbe",
+      "status": "defended",
+      "year": 2017,
+      "date": null,
+      "name": "Tamara Kolbe",
+      "institution": "Université de Rennes 1",
+      "role": "cosupervision",
+      "collaborators": "Gilles Pinay",
+      "title_kind": "topic",
+      "title": "Groundwater and nitrate cycles in small catchments",
+      "source_kind": "record",
+      "url": "https://oseren.univ-rennes.fr/condate-eau-projets-collaborations",
+      "basis": "activity_records"
+    },
+    {
+      "id": "de-la-bernardie",
+      "status": "defended",
+      "year": 2017,
+      "date": null,
+      "name": "Jérôme de La Bernardie",
+      "institution": "Université de Rennes 1",
+      "role": "cosupervision",
+      "collaborators": "Olivier Bour",
+      "title_kind": "title",
+      "title": "Modélisation et caractérisation expérimentale du transport de chaleur en milieu fracturé",
+      "source_kind": "record",
+      "url": "https://oseren.univ-rennes.fr/condate-eau-projets-collaborations",
+      "basis": "activity_records"
+    },
+    {
+      "id": "jara-heredia",
+      "status": "defended",
+      "year": 2017,
+      "date": "2017-06-21",
+      "name": "Daniel Jara-Heredia",
+      "institution": "Université de Rennes 1",
+      "role": "supervision",
+      "collaborators": null,
+      "title_kind": "title",
+      "title": "Improvement of the numerical capacities of simulation tools for reactive transport modeling in porous media",
+      "source_kind": "record",
+      "url": "https://www.andra.fr/sites/default/files/2018-09/RA%20ANDRA%202017_EXE-BD.pdf",
+      "basis": "activity_records"
+    },
+    {
+      "id": "babey",
+      "status": "defended",
+      "year": 2016,
+      "date": null,
+      "name": "Tristan Babey",
+      "institution": "Université de Rennes 1",
+      "role": "supervision",
+      "collaborators": null,
+      "title_kind": "title",
+      "title": "Compartimentation et transferts de contaminants dans les milieux souterrains : interaction entre transport physique, réactivité chimique et activité biologique",
       "source_kind": "cv",
       "url": null,
+      "basis": "activity_records"
+    },
+    {
+      "id": "darishchev",
+      "status": "defended",
+      "year": 2015,
+      "date": "2015-12-10",
+      "name": "Alexander Darishchev",
+      "institution": "Université de Rennes 1",
+      "role": "codirector",
+      "collaborators": "Benoît Nœtinger",
+      "title_kind": "title",
+      "title": "Analyse de connectivité et techniques de partitionnement de données appliquées à la caractérisation et la modélisation d’écoulement au sein des réservoirs très hétérogènes",
+      "source_kind": "record",
+      "url": "https://education.persee.fr/authority/1716276",
+      "basis": "activity_records"
+    },
+    {
+      "id": "leray",
+      "status": "defended",
+      "year": 2012,
+      "date": "2012-12-12",
+      "name": "Sarah Leray",
+      "institution": "Université de Rennes 1",
+      "role": "director",
+      "collaborators": null,
+      "title_kind": "title",
+      "title": "Caractérisation des aquifères de socle cristallin et de leur ressource en eau – Apport des données d’âge de l’eau",
+      "source_kind": "record",
+      "url": "https://hplus.ore.fr/wp-content-omp/uploads/sites/49/2023/09/Dossier_Labellisation_2015-2020_SOERE_HPLUS.pdf",
+      "basis": "activity_records"
+    },
+    {
+      "id": "bresciani",
+      "status": "defended",
+      "year": 2011,
+      "date": null,
+      "name": "Étienne Bresciani",
+      "institution": "Université de Rennes 1",
+      "role": "codirector",
+      "collaborators": "Philippe Davy",
+      "title_kind": "title",
+      "title": "Modélisation des contrôles climatiques, topographiques, géologiques et anthropiques sur les écoulements souterrains en domaine de socle",
+      "source_kind": "record",
+      "url": "https://www.persee.fr/authority/1644703",
+      "basis": "activity_records"
+    },
+    {
+      "id": "roubinet",
+      "status": "defended",
+      "year": 2010,
+      "date": null,
+      "name": "Delphine Roubinet",
+      "institution": "Université de Rennes 1",
+      "role": "supervision",
+      "collaborators": null,
+      "title_kind": "title",
+      "title": "Impact des structures géologiques sur les échanges entre fractures et matrice dans les milieux poreux fracturés",
+      "source_kind": "record",
+      "url": "https://www.persee.fr/authority/1644703",
+      "basis": "activity_records"
+    },
+    {
+      "id": "le-goc",
+      "status": "defended",
+      "year": 2009,
+      "date": "2009-12-22",
+      "name": "Romain Le Goc",
+      "institution": "Université de Rennes 1",
+      "role": "codirector",
+      "collaborators": "Philippe Davy",
+      "title_kind": "title",
+      "title": "Caractérisation et modélisation des écoulements dans les milieux fracturés",
+      "source_kind": "record",
+      "url": "https://www.persee.fr/authority/1644703",
+      "basis": "activity_records"
+    },
+    {
+      "id": "bastardie",
+      "status": "defended",
+      "year": 2004,
+      "date": null,
+      "name": "François Bastardie",
+      "institution": "Université de Rennes 1",
+      "role": "cosupervision",
+      "collaborators": "François Cluseau",
+      "title_kind": "title",
+      "title": "Description et modélisation des comportements et des réseaux de galeries lombriciens : vers une typologie fonctionnelle des lombriciens",
+      "source_kind": "record",
+      "url": "https://athar.persee.fr/authority/831711",
+      "basis": "activity_records"
+    },
+    {
+      "id": "besnard",
+      "status": "defended",
+      "year": 2003,
+      "date": null,
+      "name": "Katia Besnard",
+      "institution": "Université de Rennes 1",
+      "role": "cosupervision",
+      "collaborators": "Luc Aquilina · Philippe Davy",
+      "title_kind": "title",
+      "title": "Modélisation du transport réactif dans les milieux poreux hétérogènes. Application aux processus d’adsorption cinétique non linéaire",
+      "source_kind": "record",
+      "url": "https://www.persee.fr/authority/1652930",
+      "basis": "activity_records"
+    },
+    {
+      "id": "mustapha",
+      "status": "historical",
+      "year": 2003,
+      "date": null,
+      "name": "Hussein Mustapha",
+      "institution": "Rennes — Inria",
+      "role": "cosupervision",
+      "collaborators": "Jocelyne Erhel",
+      "title_kind": "topic",
+      "title": "Flow in 3D fracture networks",
+      "source_kind": "cv",
+      "url": null,
+      "basis": "activity_records",
+      "period": "2001–2003"
+    },
+    {
+      "id": "boivin",
+      "status": "ongoing",
+      "year": 2024,
+      "date": null,
+      "name": "Bastien Boivin",
+      "institution": "Université de Rennes",
+      "role": "cosupervision",
+      "collaborators": "Luc Aquilina · Jean-Yves Gaubert",
+      "title_kind": "topic",
+      "title": "Intégration de la modélisation de l’impact du changement climatique sur la ressource en eau au sein des outils de gestion prévisionnelle de la production d’eau potable : exemple du bassin rennais",
+      "source_kind": "cv",
+      "url": null,
+      "basis": "activity_records"
+    },
+    {
+      "id": "touzeau",
+      "status": "ongoing",
+      "year": 2024,
+      "date": null,
+      "name": "Théa Touzeau",
+      "institution": "Université de Rennes",
+      "role": "cosupervision",
+      "collaborators": "Rémi Dupas · Luc Aquilina",
+      "title_kind": "topic",
+      "title": "Impact du changement climatique sur l’évolution des débits d’étiage et leurs conséquences sur la dilution des rejets de stations d’épuration",
+      "source_kind": "cv",
+      "url": null,
+      "basis": "activity_records"
+    },
+    {
+      "id": "maugan",
+      "status": "ongoing",
+      "year": 2025,
+      "date": null,
+      "name": "Enzo Maugan",
+      "institution": "Université de Rennes",
+      "role": "cosupervision",
+      "collaborators": "Pierre Brigode · Nicolas Massei",
+      "title_kind": "topic",
+      "title": "Évaluation quantitative des ressources en eau dans les bassins versants non jaugés : de l’évaluation des performances des modèles hydrogéologiques aux perspectives d’amélioration par des approches d’apprentissage hybrides",
+      "source_kind": "record",
+      "url": "https://geosciences.univ-rennes.fr/actualites/enzo-maugan-nouveau-doctorant-dans-lequipe-eaux-et-territoires",
+      "basis": "activity_records"
+    },
+    {
+      "id": "issolah",
+      "status": "ongoing",
+      "year": 2025,
+      "date": null,
+      "name": "Imène Issolah",
+      "institution": "Université de Rennes",
+      "role": "cosupervision",
+      "collaborators": "Benoît Combemale · Djamel Khelladi",
+      "title_kind": "topic",
+      "title": "Vers un jumeau numérique pour la gestion des ressources en eau",
+      "source_kind": "record",
+      "url": "https://theses.fr/s413438?domaine=theses",
+      "basis": "activity_records"
+    },
+    {
+      "id": "le-carrer",
+      "status": "ongoing",
+      "year": 2025,
+      "date": null,
+      "name": "Emma Le Carrer",
+      "institution": "ENS Rennes",
+      "role": "cosupervision",
+      "collaborators": "Camille Vautier · Gilles Pinay",
+      "title_kind": "topic",
+      "title": "Identification de traceurs clés pour l’évaluation systémique de la pollution de l’eau en zones agricoles",
+      "source_kind": "record",
+      "url": "https://www.ens-rennes.fr/recherche/cdsn/portfolio/2025/emma-le-carrer",
       "basis": "activity_records"
     }
   ]
