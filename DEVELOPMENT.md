@@ -282,3 +282,7 @@ Les anciens payloads opaques de bibliographie et le script ponctuel de migration
 6. exécuter `make all` ;
 7. examiner le diff, puis publier ;
 8. contrôler le site et les workflows en ligne.
+
+## Doctoral and HDR committees / Jurys de thèse et d’HDR
+
+The bilingual inventory is linked from the CV's scientific-community activities section, not the main navigation. Edit `data/jurys.json` (original manuscript titles, institutional names, roles, source type and URL). The activity-record basis is distinct from the public link type: a bibliographic notice is not independent proof of a committee role, and a defence announcement documents announced participation. Only doctoral and HDR committees outside thesis supervision are included. Keep uncertain entries out until substantiated. Run `make jurys` to regenerate the two static HTML inventory blocks, then `make check`. The two pages are registered in the mirror map and sitemap and use the shared CV layout.

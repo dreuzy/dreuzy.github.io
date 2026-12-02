@@ -16,14 +16,46 @@
     "ENS Rennes"
   ],
   "navigation": [
-    {"id": "home", "fr": "Accueil", "en": "Home"},
-    {"id": "research", "fr": "Recherche", "en": "Research"},
-    {"id": "projects", "fr": "Projets & contrats", "en": "Projects & grants"},
-    {"id": "team", "fr": "Équipe", "en": "Team"},
-    {"id": "publications", "fr": "Publications", "en": "Publications"},
-    {"id": "software", "fr": "Logiciels", "en": "Software"},
-    {"id": "science-society", "fr": "Science & société", "en": "Science & society"},
-    {"id": "cv", "fr": "CV", "en": "CV"}
+    {
+      "id": "home",
+      "fr": "Accueil",
+      "en": "Home"
+    },
+    {
+      "id": "research",
+      "fr": "Recherche",
+      "en": "Research"
+    },
+    {
+      "id": "projects",
+      "fr": "Projets & contrats",
+      "en": "Projects & grants"
+    },
+    {
+      "id": "team",
+      "fr": "Équipe",
+      "en": "Team"
+    },
+    {
+      "id": "publications",
+      "fr": "Publications",
+      "en": "Publications"
+    },
+    {
+      "id": "software",
+      "fr": "Logiciels",
+      "en": "Software"
+    },
+    {
+      "id": "science-society",
+      "fr": "Science & société",
+      "en": "Science & society"
+    },
+    {
+      "id": "cv",
+      "fr": "CV",
+      "en": "CV"
+    }
   ],
   "page_sections": {
     "home": "home",
@@ -49,7 +81,8 @@
     "hydromodpy": "software",
     "pyages": "software",
     "science-society": "science-society",
-    "cv": "cv"
+    "cv": "cv",
+    "jurys": "cv"
   },
   "cv": {
     "pdf": "assets/cv/CV_Jean-Raynald_de_Dreuzy_2026.pdf",

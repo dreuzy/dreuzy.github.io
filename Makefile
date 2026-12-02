@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: install build check all bibliography content figures visuals cv sitemap layout serve
+.PHONY: install build check all bibliography content figures visuals cv sitemap layout serve jurys
 
 install:
 	$(PYTHON) -m pip install -r requirements.txt
@@ -27,9 +27,13 @@ sitemap:
 layout:
 	$(PYTHON) scripts/sync_shared_layout.py
 
-build: visuals figures content bibliography cv layout sitemap
+build: visuals figures content bibliography cv layout sitemap jurys
+
+jurys:
+	$(PYTHON) scripts/build_jurys.py
 
 check:
+	$(PYTHON) scripts/build_jurys.py --check
 	$(PYTHON) scripts/build_visual_assets.py --check
 	$(PYTHON) scripts/check_media_assets.py
 	$(PYTHON) scripts/materialize_figure_assets.py --check

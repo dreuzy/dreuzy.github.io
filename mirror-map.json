@@ -165,6 +165,12 @@
       "navigation": false,
       "redirect": true,
       "target": "cv"
+    },
+    {
+      "id": "jurys",
+      "fr": "jurys.html",
+      "en": "en/thesis-and-hdr-committees.html",
+      "navigation": false
     }
   ]
 }
