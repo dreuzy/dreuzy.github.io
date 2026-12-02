@@ -775,22 +775,6 @@
       "basis": "activity_records"
     },
     {
-      "id": "mustapha",
-      "status": "historical",
-      "year": 2003,
-      "date": null,
-      "name": "Hussein Mustapha",
-      "institution": "Rennes — Inria",
-      "role": "cosupervision",
-      "collaborators": "Jocelyne Erhel",
-      "title_kind": "topic",
-      "title": "Flow in 3D fracture networks",
-      "source_kind": "cv",
-      "url": null,
-      "basis": "activity_records",
-      "period": "2001–2003"
-    },
-    {
       "id": "boivin",
       "status": "ongoing",
       "year": 2024,
