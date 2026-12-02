@@ -84,7 +84,7 @@ def render(data, lang):
             lines.append(render_entry(entry))
         lines.append("</section>")
     lines.extend(['<section class="section-block" id="supervision">', f'<h2>{escape(labels["supervision"])}</h2>'])
-    for status in ("defended", "ongoing", "historical"):
+    for status in ("ongoing", "defended", "historical"):
         entries = ordered(e for e in data["supervision"] if e["status"] == status)
         if not entries:
             continue
