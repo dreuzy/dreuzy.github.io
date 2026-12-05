@@ -1476,3 +1476,30 @@ summary:focus-visible,
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+
+
+/* Bilingual journal statistics: accessible, responsive and self-contained. */
+.sjr-highlight { border-left: 4px solid var(--blue); padding: .75rem 1rem; background: var(--softblue); }
+.sjr-domain-bar { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .35rem 1rem; margin: .8rem 0; align-items: baseline; }
+.sjr-domain-bar strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sjr-bar-track { grid-column: 1 / -1; height: .7rem; background: var(--softblue); border-radius: .2rem; overflow: hidden; }
+.sjr-bar-track span { display:block; height:100%; border-radius:.2rem; }
+.sjr-figure { margin: 1.2rem 0 1.8rem; }
+.sjr-chart { display:block; width:100%; height:auto; }
+.sjr-legend { display:flex; flex-wrap:wrap; gap:.35rem 1.1rem; margin:.6rem 0; font-size:.88rem; }
+.sjr-legend span { display:inline-flex; align-items:center; gap:.35rem; }
+.sjr-legend i { width:.85rem; height:.85rem; border-radius:.1rem; display:inline-block; }
+.sjr-quartile { display:inline-block; font-weight:700; font-variant-numeric:tabular-nums; border-radius:.25rem; padding:.12rem .45rem; white-space:nowrap; }
+.sjr-q1 { color:#18573b; background:#e4f2e9; }
+.sjr-q2 { color:#765a09; background:#fbf1d2; }
+.sjr-q3 { color:#8a491a; background:#fae7d5; }
+.sjr-q4 { color:#913b37; background:#f7e1df; }
+.sjr-q0 { color:#535353; background:#eee; }
+.sjr-cross td, .sjr-journal-table td { font-variant-numeric:tabular-nums; }
+.sjr-cross td { text-align:center; }
+.sjr-journal-table table { min-width:850px; }
+.sjr-journal-table td:nth-child(2), .sjr-journal-table td:nth-child(3), .sjr-journal-table td:nth-child(4), .sjr-journal-table td:nth-child(5), .sjr-journal-table td:nth-child(7) { white-space:nowrap; }
+.sjr-domain-count { font-size:.85em; font-weight:normal; }
+.sjr-articles { padding-left:1.2rem; }
+.sjr-articles li { margin:.4rem 0; }
+.sjr-article-year { white-space:nowrap; font-variant-numeric:tabular-nums; }
