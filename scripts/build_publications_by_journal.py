@@ -8,7 +8,7 @@ import html
 import json
 import re
 import sys
-from collections import Counter, defaultdict
+from collections import defaultdict
 from math import ceil
 from pathlib import Path
 
@@ -57,12 +57,13 @@ def entries(data):
     return group["entries"]
 
 
-def qlabel(q, lang):
-    return f"Q{q}" if q in (1, 2, 3, 4) else ("N. r." if lang == "fr" else "N/A")
+def is_q1(snapshot, journal, year):
+    return metric(snapshot, journal, year).get("q") == 1
 
 
-def qbadge(q, lang):
-    return f'<span class="sjr-quartile sjr-q{q or 0}">{qlabel(q, lang)}</span>'
+def counts(js, snapshot):
+    quartiles = [metric(snapshot, j, y).get("q") for j, ys in js for y in ys]
+    return len(quartiles), quartiles.count(1), sum(q not in (1, 2, 3, 4) for q in quartiles)
 
 
 def percent(n, total, lang):
@@ -154,20 +155,7 @@ def stacked_chart(years, series, lang, label, smooth=False):
     return f'<figure class="sjr-figure">{"".join(parts)}<figcaption>{esc(label)}</figcaption><div class="sjr-legend">{legend}</div></figure>'
 
 
-def cross_table(groups, snapshot, current, lang, historical):
-    qkeys = [1,2,3,4,None]
-    totals = Counter()
-    rows = []
-    for name, _, js in groups:
-        counts = Counter(metric(snapshot, j, y if historical else current).get("q") for j, ys in js for y in ys)
-        totals.update(counts)
-        rows.append(row(esc(name), [str(counts[q]) for q in qkeys]+[str(sum(counts.values()))]))
-    rows.append(row("<strong>Total</strong>", [f'<strong>{totals[q]}</strong>' for q in qkeys]+[f'<strong>{sum(totals.values())}</strong>']))
-    caption = ("Quartiles à l’année de publication" if historical else f"Quartiles du millésime {current}, appliqués à tous les articles") if lang == "fr" else ("Quartiles in the publication year" if historical else f"{current} quartiles, applied to all articles")
-    return table(["Domaine" if lang == "fr" else "Domain", "Q1", "Q2", "Q3", "Q4", qlabel(None,lang), "Total"], rows, caption, "sjr-cross")
-
-
-def article_list(data, journal, snapshot, lang, current):
+def article_list(data, journal, snapshot, lang):
     out = []
     for entry in entries(data):
         j, year = article_record(entry, lang)
@@ -178,8 +166,18 @@ def article_list(data, journal, snapshot, lang, current):
         title = a.get_text(" ", strip=True) if a else citation.get_text(" ", strip=True)
         url = str(a.get("href", "")) if a else ""
         label = f'<a href="{esc(url)}">{esc(title)}</a>' if url.startswith(("https://", "http://")) else esc(title)
-        hist = metric(snapshot,j,year).get("q")
-        out.append((year, title, f'<li><span class="sjr-article-year">{year} · {qbadge(hist,lang)}</span> {label}</li>'))
+        m = metric(snapshot, j, year)
+        q1 = m.get("q") == 1
+        badge = ' · <span class="sjr-quartile sjr-q1">Q1</span>' if q1 else ""
+        if q1 and m.get("category"):
+            category = esc(m["category"])
+            rank = rank_label(m, lang)
+            details = category + (f" · {esc(rank)}" if rank != "—" else "")
+            source = sjr_link(m)
+            if source:
+                details = f'<a href="{esc(source)}">{details}</a>'
+            label += f' <small>({details})</small>'
+        out.append((year, title, f'<li><span class="sjr-article-year">{year}{badge}</span> {label}</li>'))
     out.sort(key=lambda t:(-t[0],t[1].casefold()))
     return "<ul class=\"sjr-articles\">" + "".join(v for _,_,v in out) + "</ul>"
 
@@ -191,18 +189,13 @@ def render(data, records, config, snapshot, lang):
     if not total:
         raise RuntimeError("The published-article group is empty.")
     years = list(range(min(years_all), max(years_all)+1))
-    current = max((int(y) for y in snapshot["sources"]), default=None)
     groups = group_data(records, config, lang)
-    current_counts = Counter(metric(snapshot,j,current).get("q") for j,ys in records for y in ys)
-    hist_counts = Counter(metric(snapshot,j,y).get("q") for j,ys in records for y in ys)
+    _, q1, missing = counts(records, snapshot)
     summary = f"{total} articles publiés dans {len(records)} revues entre {years[0]} et {years[-1]}." if fr else f"{total} published articles across {len(records)} journals from {years[0]} to {years[-1]}."
     o = [f'<p class="lead journal-summary">{summary}</p>']
-    available = total - current_counts[None]
-    hist_available = total - hist_counts[None]
-    if current:
-        o.append(f'<p class="sjr-highlight"><strong>{current_counts[1]} / {total} ({percent(current_counts[1],total,lang)})</strong> '+
-                 (f'articles dans des revues Q1 au classement SJR {current}. ' if fr else f'articles in Q1 journals in the {current} SJR ranking. ')+
-                 (f'Quartile {current} renseigné pour {available} articles.' if fr else f'{current} quartile available for {available} articles.')+"</p>")
+    o.append(f'<p class="sjr-highlight"><strong>{q1} / {total} ({percent(q1,total,lang)})</strong> '+
+             ('articles dans des revues Q1 dans au moins une catégorie SJR à leur année de publication.' if fr else
+              'articles in journals ranked Q1 in at least one SJR category in their publication year.')+"</p>")
     o.append('<h2>'+("Grands domaines scientifiques" if fr else "Major scientific domains")+'</h2>')
     for name, color, js in groups:
         n = sum(len(ys) for _,ys in js)
@@ -214,53 +207,37 @@ def render(data, records, config, snapshot, lang):
     annual_rows = [row(str(y), [str(v[i]) for _,_,v in series]+[str(sum(v[i] for _,_,v in series))]) for i,y in enumerate(years)]
     o.append('<details class="data-details"><summary>'+("Données annuelles exactes par domaine" if fr else "Exact annual counts by domain")+'</summary>'+
              table(["Année" if fr else "Year"]+[n for n,_,_ in series]+["Total"],annual_rows,"Articles par année" if fr else "Articles per year")+'</details>')
-    o.append('<h2>'+("Quartiles SJR : vue actuelle et historique" if fr else "SJR quartiles: current and historical views")+'</h2>')
-    o.append('<p>'+(
-        f'Le classement {current} mesure le positionnement des revues au dernier millésime disponible ; le classement historique utilise strictement le millésime de publication de chaque article. '
-        f'Le quartile historique est renseigné pour {hist_available} articles sur {total} ({percent(hist_available,total,lang)}).' if fr else
-        f'The {current} ranking measures journal standing in the latest available year; the historical ranking uses strictly each article’s publication year. '
-        f'Historical quartiles are available for {hist_available} of {total} articles ({percent(hist_available,total,lang)}).')+'</p>')
-    o.append(cross_table(groups,snapshot,current,lang,False))
-    o.append(cross_table(groups,snapshot,current,lang,True))
-    qcolors=["#438268","#d2b34e","#d58b53","#a95d59","#9c9c9c"]
-    qs = [(qlabel(q,lang),color,[sum(1 for j,ys in records for yy in ys if yy==y and metric(snapshot,j,yy).get("q")==q) for y in years]) for q,color in zip([1,2,3,4,None],qcolors)]
-    o.append(stacked_chart(years,qs,lang,"Quartiles historiques — nombre annuel d’articles (moyenne mobile centrée sur cinq ans)" if fr else "Historical quartiles — annual article counts (centred five-year moving average)",smooth=True))
-    qrows = [row(str(y),[str(v[i]) for _,_,v in qs]+[str(sum(v[i] for _,_,v in qs))]) for i,y in enumerate(years)]
-    o.append('<details class="data-details"><summary>'+("Données annuelles exactes par quartile" if fr else "Exact annual counts by quartile")+'</summary>'+
-             table(["Année" if fr else "Year","Q1","Q2","Q3","Q4",qlabel(None,lang),"Total"],qrows,"Quartiles historiques par année" if fr else "Historical quartiles by year")+'</details>')
     o.append('<h2>'+("Revues par domaine" if fr else "Journals by domain")+'</h2>')
-    o.append('<p>'+("Dans chaque domaine : meilleur quartile (Q1 à Q4), puis nombre d’articles décroissant. Le rang est donné dans la catégorie SJR la plus favorable." if fr else "Within each domain: best quartile (Q1 to Q4), then descending article count. Rank is given in the most favourable SJR category.")+'</p>')
-    headers = (["Revue","Articles","Part du total","Période",f"Q SJR {current}","Meilleure catégorie SJR","Rang calculé","Q à la publication"] if fr else
-               ["Journal","Articles","Share of total","Period",f"SJR Q {current}","Best SJR category","Calculated rank","Q at publication"])
+    o.append('<p>'+("Dans chaque domaine, les revues sont classées par nombre décroissant d’articles Q1 à l’année de publication, puis par nombre total d’articles." if fr else "Within each domain, journals are ranked by descending number of Q1 articles in the publication year, then by total article count.")+'</p>')
+    headers = (["Revue","Articles","Part du total","Période","Q1 à la publication","Part Q1"] if fr else
+               ["Journal","Articles","Share of total","Period","Q1 at publication","Q1 share"])
     for name,color,js in groups:
         if not js:
             continue
-        def sortkey(rec):
-            j,ys=rec
-            return (metric(snapshot,j,current).get("q") or 5,-len(ys),j.casefold())
-        js=sorted(js,key=sortkey)
-        o.append(f'<h3>{esc(name)} <span class="sjr-domain-count">({sum(len(ys) for _,ys in js)} {"articles"})</span></h3>')
+        js=sorted(js,key=lambda rec:(-counts([rec],snapshot)[1],-len(rec[1]),rec[0].casefold()))
+        n,domain_q1,_=counts(js,snapshot)
+        o.append(f'<h3>{esc(name)} <span class="sjr-domain-count">({domain_q1} Q1 / {n})</span></h3>')
         rows=[]
         for j,ys in js:
-            m=metric(snapshot,j,current)
-            href=sjr_link(m)
-            jtitle=f'<a href="{esc(href)}">{esc(j)}</a>' if href else esc(j)
+            n,q,miss=counts([(j,ys)],snapshot)
             period=str(min(ys)) if min(ys)==max(ys) else f"{min(ys)}–{max(ys)}"
-            historical=Counter(metric(snapshot,j,y).get("q") for y in ys)
-            qhist=" · ".join(f"{qlabel(q,lang)}: {historical[q]}" for q in [1,2,3,4,None] if historical[q])
-            rows.append(row(jtitle,[str(len(ys)),percent(len(ys),total,lang),period,qbadge(m.get("q"),lang),esc(m.get("category") or "—"),rank_label(m,lang),esc(qhist)]))
+            href=next((sjr_link(metric(snapshot,j,y)) for y in sorted(set(ys),reverse=True) if sjr_link(metric(snapshot,j,y))),"")
+            jtitle=f'<a href="{esc(href)}">{esc(j)}</a>' if href else esc(j)
+            qtext=str(q) if miss<n else "—"
+            ratio=percent(q,n,lang) if miss<n else "—"
+            rows.append(row(jtitle,[str(n),percent(n,total,lang),period,f'<strong>{qtext}</strong>',ratio]))
         o.append(table(headers,rows,name,"sjr-journal-table"))
-        o.append('<details class="data-details"><summary>'+("Articles et quartile à l’année de publication" if fr else "Articles and quartile in the publication year")+'</summary>')
+        o.append('<details class="data-details"><summary>'+("Articles (mention Q1 à l’année de publication)" if fr else "Articles (Q1 in the publication year)")+'</summary>')
         for j,ys in js:
-            o.append(f'<h4>{esc(j)}</h4>'+article_list(data,j,snapshot,lang,current))
+            o.append(f'<h4>{esc(j)}</h4>'+article_list(data,j,snapshot,lang))
         o.append("</details>")
     o.append('<h2>'+("Méthode et sources" if fr else "Method and sources")+'</h2>')
     if fr:
-        o.append('<p>Les domaines constituent un regroupement éditorial des revues, non une classification de chaque article ; une revue est affectée à un seul domaine pour éviter les doubles comptes. Le meilleur quartile est le minimum des quartiles SJR rapportés dans les différentes catégories. En cas d’égalité, la catégorie présentant la meilleure position relative est retenue. Le rang calculé repose sur les scores SJR et les sources disposant d’un score et d’un quartile dans la catégorie ; les ex æquo reçoivent leur rang moyen. Le dénominateur peut différer de celui du portail. N. r. = quartile non renseigné (revue non retrouvée, année non disponible ou absence de quartile). Les cinq années de la moyenne mobile sont réduites aux années disponibles aux extrémités. Les quartiles concernent les revues, pas la qualité individuelle des articles.</p>')
+        o.append(f'<p>Les domaines sont attribués aux revues, non aux articles. Seul le classement Q1 à l’année de publication, dans au moins une catégorie SJR, est retenu. Parmi les {total} articles, {missing} n’ont pas de classement renseigné ; ils restent dans les dénominateurs sans être comptés comme Q1. Un tiret indique une revue dont aucun article ne dispose d’un classement. Les rangs des articles Q1 sont calculés dans la catégorie la plus favorable à partir des scores SJR, avec rang moyen pour les ex æquo ; le dénominateur peut différer de celui du portail. Le quartile qualifie la revue et non la qualité de l’article.</p>')
         o.append('<p>Corpus : articles effectivement publiés de la bibliographie exhaustive ; prépublications, articles soumis, rapports et communications exclus. Les variantes historiques de titres (notamment Ground Water/Groundwater et Physical Review E) sont harmonisées. Sources : <a href="https://www.scimagojr.com/">SCImago Journal &amp; Country Rank</a> (données Scopus) ; pour les années couvertes par le jeu ouvert : Dorado, Alayon, Cabacas, Concepcion et Sandig (2026), <a href="https://doi.org/10.5281/zenodo.22954453">Close to the cutoff: boundary proximity, score sensitivity and the year-to-year mobility of SCImago journal quartiles, 2010–2025</a>, données 1999–2025, licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Sous-ensemble et calculs dérivés pour ce site.</p>')
         o.append('<p class="backlink"><a href="bibliographie.html">← Retour à la bibliographie exhaustive</a></p><p class="backlink"><a href="publications-au-fil-du-temps.html">→ Publications au fil du temps</a></p>')
     else:
-        o.append('<p>Domains are an editorial grouping of journals, not a classification of individual articles; each journal belongs to a single domain to avoid double counting. The best quartile is the minimum reported SJR quartile across categories. When quartiles tie, the category with the best relative position is selected. Calculated rank uses SJR scores among sources with a score and quartile in that category; tied scores receive their average rank. The denominator may differ from the portal. N/A = quartile unavailable (journal not matched, year unavailable or quartile not reported). The centred five-year average uses fewer available years at the edges. Quartiles describe journals, not the quality of individual articles.</p>')
+        o.append(f'<p>Domains are assigned to journals rather than articles. Only Q1 in at least one SJR category in the publication year is retained. Of the {total} articles, {missing} have unavailable rankings; they remain in denominators without being counted as Q1. A dash indicates a journal for which no article has a ranking. Ranks of Q1 articles are calculated in the most favourable category from SJR scores, using average positions for ties; denominators may differ from the portal. Quartiles describe journals rather than individual article quality.</p>')
         o.append('<p>Corpus: published journal articles from the full bibliography; preprints, submitted papers, reports and conference contributions excluded. Historical title variants (including Ground Water/Groundwater and Physical Review E) are harmonised. Sources: <a href="https://www.scimagojr.com/">SCImago Journal &amp; Country Rank</a> (Scopus data); for years covered by the open dataset: Dorado, Alayon, Cabacas, Concepcion and Sandig (2026), <a href="https://doi.org/10.5281/zenodo.22954453">Close to the cutoff: boundary proximity, score sensitivity and the year-to-year mobility of SCImago journal quartiles, 2010–2025</a>, data 1999–2025, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Subset and derived calculations for this site.</p>')
         o.append('<p class="backlink"><a href="bibliography.html">← Back to the full bibliography</a></p><p class="backlink"><a href="publications-over-time.html">→ Publications over time</a></p>')
     return "\n".join(o)
