@@ -1,0 +1,153 @@
+{
+  "domains": [
+    {
+      "id": "hydrology",
+      "fr": "Hydrologie et hydrogéologie",
+      "en": "Hydrology and hydrogeology",
+      "color": "#3377a8",
+      "journals": [
+        "Water Resources Research",
+        "Journal of Hydrology",
+        "Advances in Water Resources",
+        "Hydrology and Earth System Sciences",
+        "Hydrological Processes",
+        "Journal of Contaminant Hydrology",
+        "Journal of Hydrology: Regional Studies",
+        "Groundwater",
+        "Hydrogeology Journal",
+        "Groundwater for Sustainable Development",
+        "Revue des Sciences de l’Eau",
+        "Vadose Zone Journal"
+      ]
+    },
+    {
+      "id": "environment",
+      "fr": "Environnement, écologie et biogéochimie",
+      "en": "Environment, ecology and biogeochemistry",
+      "color": "#54866b",
+      "journals": [
+        "Science of the Total Environment",
+        "Applied Geochemistry",
+        "Sustainability Science",
+        "Soil Biology and Biochemistry",
+        "Limnology and Oceanography: Methods",
+        "Regional Environmental Change",
+        "Ecological Modelling",
+        "Ecosystems",
+        "Geochimica et Cosmochimica Acta",
+        "Applied Soil Ecology",
+        "Biology and Fertility of Soils",
+        "TSM – Techniques Sciences Méthodes"
+      ]
+    },
+    {
+      "id": "physics",
+      "fr": "Physique et géosciences",
+      "en": "Physics and geosciences",
+      "color": "#b78a4b",
+      "journals": [
+        "Physical Review E",
+        "Journal of Geophysical Research: Solid Earth",
+        "Geothermics",
+        "Transport in Porous Media",
+        "International Journal of Coal Geology",
+        "Earth-Science Reviews",
+        "International Journal of Engineering Sciences",
+        "Géologues"
+      ]
+    },
+    {
+      "id": "computing",
+      "fr": "Mathématiques appliquées et numérique",
+      "en": "Applied mathematics and computing",
+      "color": "#8174ac",
+      "journals": [
+        "Computers & Geosciences",
+        "Journal of Computational Physics",
+        "SIAM Journal on Scientific Computing",
+        "IEEE Transactions on Automatic Control",
+        "Applicable Analysis",
+        "International Journal for Numerical and Analytical Methods in Geomechanics"
+      ]
+    },
+    {
+      "id": "general",
+      "fr": "Revues généralistes",
+      "en": "Multidisciplinary journals",
+      "color": "#888888",
+      "journals": [
+        "Proceedings of the National Academy of Sciences of the United States of America"
+      ]
+    }
+  ],
+  "aliases": {
+    "Groundwater": [
+      "Ground Water"
+    ],
+    "International Journal of Engineering Sciences": [
+      "International Journal of Engineering Science"
+    ],
+    "TSM – Techniques Sciences Méthodes": [
+      "Techniques - Sciences - Methodes",
+      "Techniques Sciences Methodes",
+      "TSM"
+    ],
+    "Revue des Sciences de l’Eau": [
+      "Revue des Sciences de l'Eau",
+      "Revue des Sciences de l'Eau / Journal of Water Science",
+      "Journal of Water Science"
+    ],
+    "Proceedings of the National Academy of Sciences of the United States of America": [
+      "Proceedings of the National Academy of Sciences",
+      "PNAS"
+    ],
+    "Journal of Geophysical Research: Solid Earth": [
+      "Journal of Geophysical Research - Solid Earth",
+      "Journal of Geophysical Research (Solid Earth)"
+    ],
+    "Hydrology and Earth System Sciences": [
+      "Hydrology and Earth System Sciences"
+    ],
+    "Physical Review E": [
+      "Physical Review E - Statistical, Nonlinear, and Soft Matter Physics",
+      "Physical Review E, Statistical, Nonlinear, and Soft Matter Physics",
+      "Physical Review E - Statistical Physics, Plasmas, Fluids, and Related Interdisciplinary Topics",
+      "Physical Review E: Statistical, Nonlinear, and Soft Matter Physics"
+    ],
+    "Soil Biology and Biochemistry": [
+      "Soil Biology & Biochemistry"
+    ],
+    "Computers & Geosciences": [
+      "Computers and Geosciences"
+    ],
+    "Limnology and Oceanography: Methods": [
+      "Limnology & Oceanography: Methods"
+    ],
+    "Geochimica et Cosmochimica Acta": [
+      "Geochimica et Cosmochimica Acta"
+    ],
+    "Science of the Total Environment": [
+      "Science of The Total Environment"
+    ],
+    "Géologues": [
+      "Geologues"
+    ]
+  },
+  "source_ids": {
+    "TSM – Techniques Sciences Méthodes": [
+      "25880"
+    ],
+    "Journal of Geophysical Research: Solid Earth": [
+      "21100855886"
+    ]
+  },
+  "issns": {
+    "TSM – Techniques Sciences Méthodes": [
+      "02997258"
+    ],
+    "Journal of Geophysical Research: Solid Earth": [
+      "21699313",
+      "21699356"
+    ]
+  }
+}
