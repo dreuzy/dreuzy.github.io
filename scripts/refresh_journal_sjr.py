@@ -242,19 +242,33 @@ def install_year(snapshot, year, matches, provenance, records):
         entry["years"][str(year)] = {"source_id": rec["id"], "source_title": rec["title"], **(metric or {"q": None, "category": None, "rank": None, "size": None})}
 
 
+def refresh_targets(records, snapshot, latest_candidate, *, missing_only=False, all_years=False):
+    """Retry missing eligible journal/year pairs, not years that do not yet exist."""
+    pairs = {(j, y) for j, ys in records for y in ys if 1999 <= y <= latest_candidate}
+    unresolved = {y for j, y in pairs
+                  if snapshot.get("journals", {}).get(j, {}).get("years", {}).get(str(y), {}).get("q") not in (1, 2, 3, 4)}
+    # Retry unresolved known years on scheduled refreshes too. The full panel is
+    # never downloaded during a routine, offline site build.
+    requested = {y for _, y in pairs}
+    if missing_only:
+        return sorted(unresolved)
+    requested.add(latest_candidate)
+    if all_years:
+        return sorted(requested)
+    return sorted(unresolved | {y for y in requested if str(y) not in snapshot["sources"] or y == latest_candidate})
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--all", action="store_true", help="refresh every publication year")
+    parser.add_argument("--missing-only", action="store_true", help="only try to fill missing publication-year rankings")
     parser.add_argument("--csv-dir", type=Path, help="directory with official annual SCImago exports named YEAR.csv")
     args = parser.parse_args()
     records = journal_records(json.loads((ROOT / "data/bibliography.json").read_text(encoding="utf-8")))
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
     snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8")) if SNAPSHOT.is_file() else {"schema": 1, "sources": {}, "journals": {}}
     latest_candidate = date.today().year - 1
-    # If new publication years/titles appear, retry unresolved years.
-    requested = {y for _, ys in records for y in ys if 1999 <= y <= latest_candidate} | {latest_candidate}
-    targets = sorted(y for y in requested if args.all or str(y) not in snapshot["sources"] or y == latest_candidate
-                     or any(j not in snapshot["journals"] for j, _ in records))
+    targets = refresh_targets(records, snapshot, latest_candidate, missing_only=args.missing_only, all_years=args.all)
     if not targets:
         return 0
     index = match_names(records, config, snapshot)
@@ -274,7 +288,7 @@ def main():
         except Exception as exc:
             print(f"SCImago {year}: {exc}", file=sys.stderr)
             missing.append(year)
-    historical = {y for y in missing if y <= 2025 and (str(y) not in snapshot["sources"] or args.all or any(j not in snapshot["journals"] for j, _ in records))}
+    historical = {y for y in missing if y <= 2025}
     # Older years may contain fewer titles because some journals did not exist.
     # Accept a historical year only if it includes most journals actually cited in that year.
     if historical:
@@ -289,12 +303,15 @@ def main():
                     print(f"Inadequate historical coverage in {year}", file=sys.stderr)
                     continue
                 # Preserve all matched titles; do not require not-yet-established journals.
-                snapshot["sources"][str(year)] = {"kind": "zenodo", "url": "https://doi.org/10.5281/zenodo.22954453", "version": "1.0.0"}
+                snapshot["sources"].setdefault(str(year), {"kind": "zenodo", "url": "https://doi.org/10.5281/zenodo.22954453", "version": "1.0.0"})
                 for j, _ in records:
                     entry = snapshot["journals"].setdefault(j, {"source_ids": [], "issns": [], "years": {}})
                     if j not in matches:
                         continue
                     rec, metric = matches[j]
+                    # Fill a missing result without replacing a verified historical result.
+                    if not args.all and entry["years"].get(str(year), {}).get("q") in (1, 2, 3, 4):
+                        continue
                     entry["source_ids"] = sorted(set(entry["source_ids"]) | {rec["id"]})
                     entry["issns"] = sorted(set(entry["issns"]) | rec["issns"])
                     entry["years"][str(year)] = {"source_id": rec["id"], "source_title": rec["title"], **(metric or {"q": None, "category": None, "rank": None, "size": None})}

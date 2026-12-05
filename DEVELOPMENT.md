@@ -112,8 +112,8 @@ Une entrée ressemble à :
 2. conserver un identifiant unique et stable ;
 3. renseigner les deux variantes linguistiques ;
 4. pour un nouvel article, l’insérer à la bonne place dans le groupe `articles-publies` ;
-5. si le nombre total change volontairement, mettre à jour `bibliography_reference_counts` et `cv.publication_count` dans `site-config.json` ;
-6. lancer `make bibliography`, puis `make check`.
+5. les compteurs `bibliography_reference_counts` et `cv.publication_count` dans `site-config.json` sont dérivés automatiquement de la source ;
+6. lancer `make bibliography cv`, puis `make check` (GitHub Actions le fait également lors d’une modification de la source sur `main`).
 
 Le générateur produit :
 
@@ -294,3 +294,7 @@ The bilingual inventory is linked from the CV's scientific-community activities 
 `python scripts/refresh_journal_sjr.py [--all]` (requires pyarrow) refreshes annual SCImago CSV data and uses the versioned CC BY 4.0 Dorado et al. dataset (DOI 10.5281/zenodo.22954453) for historical years through 2025 when SCImago refuses direct download. The scheduled workflow retries monthly May–November. If the official portal blocks a future release, obtain the annual export directly from SCImago, name it YEAR.csv, and run `python scripts/refresh_journal_sjr.py --csv-dir /path/to/exports`, then `make bibliography`. Cached prior years are retained if downloads fail. The quartiles are reported quartiles, not inferred from rank; computed within-category ranks use average positions for ties and may have different denominators from the live portal. Current and publication-year rankings are never substituted for each other.
 
 The public journal-statistics pages display only confirmed Q1s in the publication year (best SJR category), not the latest-year ranking or other quartiles. All publications remain in general domain totals and journal counts; unavailable rankings are not counted as Q1. The dedicated current/historical quartile comparison tables and quartile evolution chart are intentionally omitted.
+
+### Automatic bibliography updates
+
+A push modifying the bibliography, journal-domain mapping or ranking snapshot triggers the bibliography workflow. It derives the reference counters and CV count, rebuilds both languages and the figures, and attempts to resolve missing publication-year rankings using the existing SJR import. New journals without a domain are listed under “To be classified”. Years not yet released remain unclassified in SJR; no newer or older quartile is substituted. After validation, regenerated files are committed, and the workflow explicitly requests a Pages rebuild via the official API. If the Pages endpoint fails, the generated files remain committed and the workflow reports the error. Manual CSV import remains available when the ranking source is inaccessible.
