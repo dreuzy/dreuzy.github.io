@@ -60,6 +60,27 @@ class AutomaticBibliographyTests(unittest.TestCase):
         self.assertEqual(counts(records, snapshot), (4, 1, 2))
         self.assertEqual(provisional_counts(records, snapshot), {})
 
+    def test_regional_studies_proxy_only_for_missing_quartile(self):
+        regional = "Journal of Hydrology: Regional Studies"
+        parent = "Journal of Hydrology"
+        snapshot = {"sources": {"2024": {}, "2025": {}}, "journals": {
+            regional: {"years": {"2024": {"q": None, "source_id": "regional"},
+                                  "2025": {"q": 2, "rank": 9}}},
+            parent: {"years": {"2024": {"q": 1, "rank": 1, "category": "Hydrology", "source_id": "parent"},
+                                "2025": {"q": 1}}},
+        }}
+        fallback = metric(snapshot, regional, 2024)
+        self.assertEqual(fallback["q"], 1)
+        self.assertEqual(fallback["fallback_journal"], parent)
+        self.assertEqual(fallback["source_id"], "regional")
+        self.assertNotIn("rank", fallback)
+        self.assertNotIn("category", fallback)
+        self.assertEqual(metric(snapshot, regional, 2026)["q"], 2)
+        self.assertEqual(metric(snapshot, regional, 2025)["rank"], 9)
+        self.assertEqual(metric(snapshot, "Unrelated journal", 2024), {})
+        snapshot["journals"][regional]["years"]["2024"]["q"] = 3
+        self.assertEqual(metric(snapshot, regional, 2024)["q"], 3)
+
     def test_missing_pair_in_cached_year_and_unreleased_year(self):
         records = [("Known", [2024, 2025, 2026]), ("New", [2024])]
         snapshot = {"sources": {"2024": {}, "2025": {}}, "journals": {

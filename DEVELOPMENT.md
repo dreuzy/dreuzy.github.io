@@ -310,3 +310,5 @@ The general article count includes published journal articles and documented A/A
 ### Provisional rankings for recent publications
 
 Use the most recent available SJR millésime only for articles newer than that millésime. The page states this convention only in its general methodology, without individual or summary provisional labels. Once the actual millésime is imported, it automatically takes precedence, with no change to the bibliography or cached historical data. Historical gaps remain unknown.
+
+For Journal of Hydrology: Regional Studies only, use the Journal of Hydrology quartile for the selected year if its own quartile is missing. This explicit proxy never overrides a known quartile or copies the parent journal’s rank, category or identity. The public methodology states the convention concisely.
