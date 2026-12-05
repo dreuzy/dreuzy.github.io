@@ -9,6 +9,7 @@ on:
     paths:
       - 'data/bibliography.json'
       - 'scripts/build_publications_over_time.py'
+      - 'scripts/build_publications_by_journal.py'
       - 'scripts/build_static_bibliography.py'
       - 'requirements.txt'
       - '.github/workflows/update-publications-over-time.yml'
@@ -42,13 +43,13 @@ jobs:
         run: make check
       - name: Commit regenerated figures when needed
         run: |
-          if git diff --quiet -- bibliographie.html en/bibliography.html publications-au-fil-du-temps.html en/publications-over-time.html publications-au-fil-du-temps.svg en/publications-au-fil-du-temps.svg publications-au-fil-du-temps-data.json; then
+          if git diff --quiet -- bibliographie.html en/bibliography.html publications-au-fil-du-temps.html en/publications-over-time.html publications-au-fil-du-temps.svg en/publications-au-fil-du-temps.svg publications-au-fil-du-temps-data.json publications-par-revue.html en/publications-by-journal.html publications.html en/publications.html; then
             echo 'Bibliography and publication-history outputs are already up to date.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add bibliographie.html en/bibliography.html publications-au-fil-du-temps.html en/publications-over-time.html publications-au-fil-du-temps.svg en/publications-au-fil-du-temps.svg publications-au-fil-du-temps-data.json
+          git add bibliographie.html en/bibliography.html publications-au-fil-du-temps.html en/publications-over-time.html publications-au-fil-du-temps.svg en/publications-au-fil-du-temps.svg publications-au-fil-du-temps-data.json publications-par-revue.html en/publications-by-journal.html publications.html en/publications.html
           git commit -m 'Refresh bibliography and publication history'
           git pull --rebase
           git push
