@@ -5,7 +5,7 @@ on:
   schedule:
     - cron: '17 0 1 1 *'
   push:
-    branches: [main, 'journal-stats/automatic-bibliography', 'journal-stats/ranked-conferences', 'journal-stats/combined-articles', 'journal-stats/provisional-sjr']
+    branches: [main, 'journal-stats/automatic-bibliography', 'journal-stats/ranked-conferences', 'journal-stats/combined-articles', 'journal-stats/provisional-sjr', 'journal-stats/short-methodology']
     paths:
       - 'data/bibliography.json'
       - 'data/journal-domains.json'
