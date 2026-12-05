@@ -14,6 +14,7 @@ visuals:
 bibliography:
 	$(PYTHON) scripts/build_static_bibliography.py
 	$(PYTHON) scripts/build_publications_over_time.py
+	$(PYTHON) scripts/build_publications_by_journal.py
 
 content:
 	$(PYTHON) scripts/build_curated_content.py
@@ -40,6 +41,7 @@ check:
 	$(PYTHON) scripts/build_curated_content.py --check
 	$(PYTHON) scripts/build_static_bibliography.py --check
 	$(PYTHON) scripts/build_publications_over_time.py --check
+	$(PYTHON) scripts/build_publications_by_journal.py --check
 	$(PYTHON) scripts/build_cv_pdf.py --check
 	$(PYTHON) scripts/sync_shared_layout.py --check
 	$(PYTHON) scripts/build_sitemap.py --check

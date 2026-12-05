@@ -159,6 +159,12 @@
       "navigation": false
     },
     {
+      "id": "publications-by-journal",
+      "fr": "publications-par-revue.html",
+      "en": "en/publications-by-journal.html",
+      "navigation": false
+    },
+    {
       "id": "about-redirect",
       "fr": "a-propos.html",
       "en": "en/about.html",

@@ -1446,3 +1446,33 @@ summary:focus-visible,
 @media (max-width: 620px) {
   .cv-classic .timeline-row { grid-template-columns: 1fr; gap: 0.2rem; }
 }
+
+/* Journal distribution: the count is readable independently of the bar. */
+.journal-count {
+  display: grid;
+  grid-template-columns: 2rem minmax(4rem, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+.journal-count meter {
+  width: 100%;
+  height: 0.8rem;
+  accent-color: var(--blue);
+}
+.journal-count meter::-webkit-meter-optimum-value {
+  background: var(--blue);
+}
+.journal-count meter::-moz-meter-bar {
+  background: var(--blue);
+}
+.journal-distribution th:first-child {
+  width: 45%;
+}
+.journal-distribution td:nth-child(2) {
+  min-width: 9rem;
+}
+.journal-distribution td:nth-child(n+3) {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
