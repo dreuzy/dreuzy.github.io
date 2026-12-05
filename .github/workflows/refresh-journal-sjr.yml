@@ -10,7 +10,7 @@ on:
   schedule:
     - cron: '21 5 1 5-11 *'
   push:
-    branches: [main, journal-domains-sjr]
+    branches: [main, 'journal-stats/**']
     paths:
       - 'scripts/refresh_journal_sjr.py'
       - 'scripts/build_publications_by_journal.py'
@@ -39,8 +39,9 @@ jobs:
       - name: Install data and site dependencies
         run: python -m pip install -r requirements.txt pyarrow
       - name: Refresh verified ranking data
+        if: github.ref_name == 'main' || github.event_name == 'workflow_dispatch'
         run: |
-          if [ "${{ github.ref_name }}" = "journal-domains-sjr" ] || [ "${{ inputs.refresh_all }}" = "true" ]; then
+          if [ "${{ inputs.refresh_all }}" = "true" ]; then
             python scripts/refresh_journal_sjr.py --all
           else
             python scripts/refresh_journal_sjr.py
