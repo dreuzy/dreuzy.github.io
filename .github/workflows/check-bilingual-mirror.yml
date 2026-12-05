@@ -28,5 +28,9 @@ jobs:
           cache: pip
       - name: Install declared dependencies
         run: python -m pip install --quiet -r requirements.txt
+      - name: Test automatic bibliography updates
+        run: python scripts/test_automatic_bibliography.py
+      - name: Rebuild bibliography and CV before validation
+        run: make bibliography cv
       - name: Run the complete site check
         run: make check

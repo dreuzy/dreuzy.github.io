@@ -10,7 +10,7 @@ on:
   schedule:
     - cron: '21 5 1 5-11 *'
   push:
-    branches: [main, 'journal-stats/**']
+    branches: [main, 'journal-stats/q1-at-publication']
     paths:
       - 'scripts/refresh_journal_sjr.py'
       - 'scripts/build_publications_by_journal.py'
@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: update-publications-over-time-${{ github.ref_name }}
@@ -53,6 +54,7 @@ jobs:
       - name: Check site
         run: make check
       - name: Commit ranking snapshot and pages
+        id: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -61,3 +63,9 @@ jobs:
           git commit -m 'Refresh SCImago snapshot and bilingual journal statistics'
           git pull --rebase
           git push
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - name: Request Pages rebuild after generated commit
+        if: github.ref_name == 'main' && steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

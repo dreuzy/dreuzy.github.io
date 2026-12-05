@@ -185,6 +185,34 @@ def update_recent_page(path: Path, content: BeautifulSoup, check: bool = False) 
     return True
 
 
+def reference_counts(data: dict[str, object]) -> dict[str, int]:
+    counts = {
+        (section["id"], group["id"]): len(group["entries"])
+        for section in data["sections"]
+        for group in section["groups"]
+    }
+    return {
+        "published_articles": counts[("articles-dans-des-revues-a-comite-de-lecture", "articles-publies")],
+        "conference_abstracts": counts[("abstracts-de-colloques", "entries")],
+        "proceedings": counts[("proceedings-references-dans-web-of-knowledge", "entries")],
+    }
+
+
+def sync_reference_counts(data: dict[str, object], path: Path, check: bool = False) -> bool:
+    """Derive shared counters from the bibliography, preserving unrelated metadata."""
+    source = path.read_text(encoding="utf-8")
+    config = json.loads(source)
+    counts = reference_counts(data)
+    if (config["bibliography_reference_counts"] == counts
+            and config["cv"]["publication_count"] == counts["published_articles"]):
+        return False
+    if not check:
+        config["bibliography_reference_counts"] = counts
+        config["cv"]["publication_count"] = counts["published_articles"]
+        path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return True
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="fail instead of rewriting stale pages")
@@ -208,7 +236,10 @@ def main() -> int:
         f"{published} published articles, {abstracts} abstracts, "
         f"{proceedings} proceedings, {changed} page(s) rewritten."
     )
-    if args.check and changed:
+    counters_changed = sync_reference_counts(data, ROOT / "site-config.json", args.check)
+    if counters_changed:
+        print("Bibliography reference counts and CV publication count " + ("are stale." if args.check else "updated."))
+    if args.check and (changed or counters_changed):
         print("Run scripts/build_static_bibliography.py to refresh the pages.", file=sys.stderr)
         return 1
     return 0

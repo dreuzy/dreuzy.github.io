@@ -5,9 +5,11 @@ on:
   schedule:
     - cron: '17 0 1 1 *'
   push:
-    branches: [main]
+    branches: [main, 'journal-stats/automatic-bibliography']
     paths:
       - 'data/bibliography.json'
+      - 'data/journal-domains.json'
+      - 'data/journal-sjr.json'
       - 'scripts/build_publications_over_time.py'
       - 'scripts/build_publications_by_journal.py'
       - 'scripts/build_static_bibliography.py'
@@ -16,9 +18,10 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
-  group: update-publications-over-time-main
+  group: update-publications-over-time-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -36,20 +39,32 @@ jobs:
           python-version: '3.12'
           cache: pip
       - name: Install plotting dependencies
-        run: python -m pip install --quiet -r requirements.txt
-      - name: Rebuild bibliography, figures and data
-        run: make bibliography
+        run: python -m pip install --quiet -r requirements.txt pyarrow
+      - name: Resolve missing publication-year rankings when possible
+        if: github.ref_name == 'main'
+        run: python scripts/refresh_journal_sjr.py --missing-only
+      - name: Rebuild bibliography, figures, counters and CV
+        run: make bibliography cv
       - name: Validate the complete site
-        run: make check
-      - name: Commit regenerated figures when needed
         run: |
-          if git diff --quiet -- bibliographie.html en/bibliography.html publications-au-fil-du-temps.html en/publications-over-time.html publications-au-fil-du-temps.svg en/publications-au-fil-du-temps.svg publications-au-fil-du-temps-data.json publications-par-revue.html en/publications-by-journal.html publications.html en/publications.html; then
+          python scripts/test_automatic_bibliography.py
+          make check
+      - name: Commit regenerated figures when needed
+        id: commit
+        run: |
+          if git diff --quiet -- bibliographie.html en/bibliography.html publications-au-fil-du-temps.html en/publications-over-time.html publications-au-fil-du-temps.svg en/publications-au-fil-du-temps.svg publications-au-fil-du-temps-data.json publications-par-revue.html en/publications-by-journal.html publications.html en/publications.html data/journal-sjr.json site-config.json assets/cv/CV_Jean-Raynald_de_Dreuzy_2026.pdf; then
             echo 'Bibliography and publication-history outputs are already up to date.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add bibliographie.html en/bibliography.html publications-au-fil-du-temps.html en/publications-over-time.html publications-au-fil-du-temps.svg en/publications-au-fil-du-temps.svg publications-au-fil-du-temps-data.json publications-par-revue.html en/publications-by-journal.html publications.html en/publications.html
+          git add bibliographie.html en/bibliography.html publications-au-fil-du-temps.html en/publications-over-time.html publications-au-fil-du-temps.svg en/publications-au-fil-du-temps.svg publications-au-fil-du-temps-data.json publications-par-revue.html en/publications-by-journal.html publications.html en/publications.html data/journal-sjr.json site-config.json assets/cv/CV_Jean-Raynald_de_Dreuzy_2026.pdf
           git commit -m 'Refresh bibliography and publication history'
           git pull --rebase
           git push
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - name: Request Pages rebuild after generated commit
+        if: github.ref_name == 'main' && steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
