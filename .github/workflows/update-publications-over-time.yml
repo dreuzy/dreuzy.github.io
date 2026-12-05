@@ -13,6 +13,8 @@ on:
       - 'scripts/build_publications_over_time.py'
       - 'scripts/build_publications_by_journal.py'
       - 'scripts/build_static_bibliography.py'
+      - 'scripts/build_cv_pdf.py'
+      - 'scripts/test_automatic_bibliography.py'
       - 'requirements.txt'
       - '.github/workflows/update-publications-over-time.yml'
 
