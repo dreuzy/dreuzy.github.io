@@ -11,6 +11,8 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
+from build_publications_by_journal import ranked_conferences
+
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "bibliography.json"
@@ -203,12 +205,18 @@ def sync_reference_counts(data: dict[str, object], path: Path, check: bool = Fal
     source = path.read_text(encoding="utf-8")
     config = json.loads(source)
     counts = reference_counts(data)
+    ranked_count = len(ranked_conferences(data))
+    article_count = counts["published_articles"] + ranked_count
     if (config["bibliography_reference_counts"] == counts
-            and config["cv"]["publication_count"] == counts["published_articles"]):
+            and config["cv"]["publication_count"] == article_count
+            and config["cv"].get("journal_article_count") == counts["published_articles"]
+            and config["cv"].get("ranked_conference_count") == ranked_count):
         return False
     if not check:
         config["bibliography_reference_counts"] = counts
-        config["cv"]["publication_count"] = counts["published_articles"]
+        config["cv"]["publication_count"] = article_count
+        config["cv"]["journal_article_count"] = counts["published_articles"]
+        config["cv"]["ranked_conference_count"] = ranked_count
         path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return True
 

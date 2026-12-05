@@ -20,6 +20,7 @@ matplotlib.rcParams["svg.hashsalt"] = "dreuzy-publication-history"
 import matplotlib.pyplot as plt
 import numpy as np
 from bs4 import BeautifulSoup
+from build_publications_by_journal import ranked_conferences
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "bibliography.json"
@@ -77,6 +78,7 @@ def update_history_page(
     article_counts: Counter[int],
     abstract_counts: Counter[int],
     proceedings_counts: Counter[int],
+    ranked_counts: Counter[int],
     max_year: int,
     check: bool = False,
 ) -> bool:
@@ -84,23 +86,23 @@ def update_history_page(
     abstract_peak_year, abstract_peak = max(abstract_counts.items(), key=lambda item: (item[1], -item[0]))
     if lang == "fr":
         summary = (
-            f"Le corpus comprend {sum(article_counts.values())} articles, "
+            f"Le corpus comprend {sum(article_counts.values())} articles (dont {sum(ranked_counts.values())} en conférence A/A*), "
             f"{sum(abstract_counts.values())} abstracts de colloques et "
-            f"{sum(proceedings_counts.values())} proceedings. "
+            f"{sum(proceedings_counts.values())} autres proceedings. "
             f"Le maximum annuel d’articles a été atteint en {article_peak_year} "
             f"({article_peak} articles) ; celui des abstracts en {abstract_peak_year} ({abstract_peak})."
         )
     else:
         summary = (
-            f"The record covers {sum(article_counts.values())} journal articles, "
+            f"The record covers {sum(article_counts.values())} research papers (including {sum(ranked_counts.values())} in A/A* conferences), "
             f"{sum(abstract_counts.values())} conference abstracts and "
-            f"{sum(proceedings_counts.values())} proceedings. "
+            f"{sum(proceedings_counts.values())} other proceedings. "
             f"The strongest annual article output was in {article_peak_year} "
             f"({article_peak} papers); conference abstracts peaked in {abstract_peak_year} ({abstract_peak})."
         )
     rows = "".join(
         f'<tr><th scope="row">{year}</th><td>{article_counts.get(year, 0)}</td>'
-        f'<td>{abstract_counts.get(year, 0)}</td><td>{proceedings_counts.get(year, 0)}</td></tr>'
+        f'<td>{ranked_counts.get(year, 0)}</td><td>{abstract_counts.get(year, 0)}</td><td>{proceedings_counts.get(year, 0)}</td></tr>'
         for year in range(2000, max_year + 1)
     )
     source = path.read_text(encoding="utf-8")
@@ -133,11 +135,11 @@ def build_svg(path: Path, years: np.ndarray, articles: np.ndarray, abstracts: np
     labels = {
         "year": "Année" if fr else "Year",
         "articles_axis": "Articles publiés par année" if fr else "Published articles per year",
-        "abstracts_axis": "Abstracts de colloques par année" if fr else "Conference abstracts per year",
-        "articles": "Articles publiés" if fr else "Published articles",
+        "abstracts_axis": "Abstracts et autres proceedings par année" if fr else "Abstracts and other proceedings per year",
+        "articles": "Articles (revues + A/A*)" if fr else "Papers (journals + A/A*)",
         "articles_ma": "Articles (moyenne mobile 5 ans)" if fr else "Articles (5-year moving average)",
-        "abstracts": "Abstracts de colloques" if fr else "Conference abstracts",
-        "abstracts_ma": "Abstracts (moyenne mobile 5 ans)" if fr else "Abstracts (5-year moving average)",
+        "abstracts": "Abstracts + autres proceedings" if fr else "Abstracts + other proceedings",
+        "abstracts_ma": "Abstracts + autres proceedings (moy. 5 ans)" if fr else "Abstracts + other proceedings (5-year average)",
         "thesis": "Thèse" if fr else "PhD",
         "israel": "Israël" if fr else "Israel",
         "barcelona": "Barcelone / CSIC–UPC" if fr else "Barcelona / CSIC–UPC",
@@ -263,9 +265,12 @@ def main() -> int:
         "entries",
     )
 
-    article_counts = year_counts(articles)
+    journal_counts = year_counts(articles)
+    ranked_counts = Counter(info["publication_year"] for _, info in ranked_conferences(data_source))
+    article_counts = journal_counts + ranked_counts
     abstract_counts = year_counts(abstracts)
-    proceedings_counts = year_counts(proceedings)
+    all_proceedings_counts = year_counts(proceedings)
+    proceedings_counts = all_proceedings_counts - ranked_counts
     combined_counts = abstract_counts + proceedings_counts
 
     all_years = set(article_counts) | set(combined_counts) | {date.today().year}
@@ -281,8 +286,11 @@ def main() -> int:
         "source": "data/bibliography.json",
         "through_year": max_year,
         "articles": dict(sorted(article_counts.items())),
+        "journal_articles": dict(sorted(journal_counts.items())),
+        "ranked_conference_articles": dict(sorted(ranked_counts.items())),
         "abstracts": dict(sorted(abstract_counts.items())),
         "proceedings": dict(sorted(proceedings_counts.items())),
+        "all_proceedings": dict(sorted(all_proceedings_counts.items())),
         "abstracts_including_proceedings": dict(sorted(combined_counts.items())),
     }
     output = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
@@ -296,10 +304,10 @@ def main() -> int:
         EN_SVG, years, article_values, abstract_values, ma_articles, ma_abstracts, "en", args.check
     )
     fr_page_changed = update_history_page(
-        FR_PAGE, "fr", article_counts, abstract_counts, proceedings_counts, max_year, args.check
+        FR_PAGE, "fr", article_counts, abstract_counts, proceedings_counts, ranked_counts, max_year, args.check
     )
     en_page_changed = update_history_page(
-        EN_PAGE, "en", article_counts, abstract_counts, proceedings_counts, max_year, args.check
+        EN_PAGE, "en", article_counts, abstract_counts, proceedings_counts, ranked_counts, max_year, args.check
     )
 
     print(f"Articles: {sum(article_counts.values())}")

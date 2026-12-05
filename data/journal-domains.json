@@ -37,7 +37,8 @@
         "Geochimica et Cosmochimica Acta",
         "Applied Soil Ecology",
         "Biology and Fertility of Soils",
-        "TSM – Techniques Sciences Méthodes"
+        "TSM – Techniques Sciences Méthodes",
+        "Proceedings of the National Academy of Sciences of the United States of America"
       ]
     },
     {
@@ -68,15 +69,6 @@
         "IEEE Transactions on Automatic Control",
         "Applicable Analysis",
         "International Journal for Numerical and Analytical Methods in Geomechanics"
-      ]
-    },
-    {
-      "id": "general",
-      "fr": "Revues généralistes",
-      "en": "Multidisciplinary journals",
-      "color": "#888888",
-      "journals": [
-        "Proceedings of the National Academy of Sciences of the United States of America"
       ]
     }
   ],

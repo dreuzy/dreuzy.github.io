@@ -21,6 +21,8 @@ CONFIG=json.loads((ROOT/"site-config.json").read_text(encoding="utf-8"))
 OUT=ROOT/CONFIG["cv"]["pdf"]
 UPDATED=CONFIG["cv"]["updated"]
 PUBLICATION_COUNT=int(CONFIG["cv"]["publication_count"])
+JOURNAL_COUNT=int(CONFIG["cv"]["journal_article_count"])
+RANKED_CONFERENCE_COUNT=int(CONFIG["cv"]["ranked_conference_count"])
 rl_config.invariant=True
 INK=colors.HexColor("#222222")
 MUTED=colors.HexColor("#555555")
@@ -142,7 +144,7 @@ def main():
         section("Encadrement et logiciels",s),
         para("Encadrement et co-encadrement de doctorants, postdoctorants, étudiants de master et stagiaires. Développement de méthodes et de logiciels scientifiques ouverts, notamment "+link("HydroModPy","https://dreuzy.github.io/hydromodpy.html")+" et "+link("PyAges","https://dreuzy.github.io/pyages.html")+".",s),
         section("Publications (sélection)",s),
-        Paragraph(f"<b>{PUBLICATION_COUNT} articles publiés</b> référencés dans la bibliographie du site. Liste complète : "+link("bibliographie en ligne","https://dreuzy.github.io/bibliographie.html")+".",s["CVText"]),
+        Paragraph(f"<b>{PUBLICATION_COUNT} articles publiés</b> ({JOURNAL_COUNT} en revue, {RANKED_CONFERENCE_COUNT} en conférence A/A*). Liste complète : "+link("bibliographie en ligne","https://dreuzy.github.io/bibliographie.html")+".",s["CVText"]),
         *bullets([
             "Sergeant et al. (2026), <i>Using Landscape Information to Assess Nutrient Recycling in Freshwater Catchments</i>, "+link("Hydrological Processes","https://doi.org/10.1002/hyp.70718")+".",
             "Le Mesnil et al. (2026), <i>Rivages Normands 2100: transdisciplinary co-constructed knowledge for land-use adaptation to groundwater rise along Normandy coastline</i>, "+link("Sustainability Science","https://doi.org/10.1007/s11625-026-01896-8")+".",

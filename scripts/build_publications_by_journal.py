@@ -254,11 +254,17 @@ def render(data, records, config, snapshot, lang):
     years = list(range(min(years_all + conference_years), max(years_all + conference_years)+1))
     groups = group_data(records, config, lang)
     _, q1, missing = counts(records, snapshot)
-    summary = (f"{combined_total} publications retenues : {total} articles dans {len(records)} revues et {len(conferences)} articles dans des conférences A/A*, entre {years[0]} et {years[-1]}." if fr else f"{combined_total} selected publications: {total} articles in {len(records)} journals and {len(conferences)} papers in A/A* conferences, from {years[0]} to {years[-1]}.")
+    summary = (f"{combined_total} articles scientifiques publiés : {total} articles dans {len(records)} revues et {len(conferences)} articles dans des conférences A/A*, entre {years[0]} et {years[-1]}." if fr else f"{combined_total} published research papers: {total} articles in {len(records)} journals and {len(conferences)} papers in A/A* conferences, from {years[0]} to {years[-1]}.")
     o = [f'<p class="lead journal-summary">{summary}</p>']
-    o.append(f'<p class="sjr-highlight"><strong>{q1} / {total} ({percent(q1,total,lang)})</strong> '+
-             ('articles dans des revues Q1 dans au moins une catégorie SJR à leur année de publication.' if fr else
-              'articles in journals ranked Q1 in at least one SJR category in their publication year.')+"</p>")
+    known = total - missing
+    qualified = q1 + len(conferences)
+    classified = known + len(conferences)
+    if fr:
+        o.append(f'<p class="sjr-highlight"><strong>{qualified} / {classified} ({percent(qualified,classified,lang)})</strong> articles classés Q1 en revue à l’année de publication ou A/A* en conférence, parmi les articles dont le classement est documenté. '
+                 f'Dont {q1} / {known} articles de revue Q1 ({percent(q1,known,lang)}). {missing} articles de revue sans classement disponible sont exclus de ces pourcentages, mais inclus dans le total des articles.</p>')
+    else:
+        o.append(f'<p class="sjr-highlight"><strong>{qualified} / {classified} ({percent(qualified,classified,lang)})</strong> papers in Q1 journals in their publication year or A/A* conferences, among papers with a documented ranking. '
+                 f'Including {q1} / {known} Q1 journal articles ({percent(q1,known,lang)}). {missing} journal articles without an available ranking are excluded from these percentages but included in the total paper count.</p>')
     o.append('<h2>'+("Grands domaines scientifiques" if fr else "Major scientific domains")+'</h2>')
     o.append('<p>'+("Répartition des articles de revue et des articles de conférence A/A* retenus." if fr else "Distribution of journal articles and selected A/A* conference papers.")+'</p>')
     series = [(name, color, [sum(ys.count(y) for _,ys in js) for y in years]) for name,color,js in groups]
@@ -275,14 +281,14 @@ def render(data, records, config, snapshot, lang):
              table(["Année" if fr else "Year"]+[n for n,_,_ in series]+["Total"],annual_rows,"Articles par année" if fr else "Articles per year")+'</details>')
     o.append('<h2>'+("Revues par domaine" if fr else "Journals by domain")+'</h2>')
     o.append('<p>'+("Dans chaque domaine, les revues sont classées par nombre décroissant d’articles Q1 à l’année de publication, puis par nombre total d’articles." if fr else "Within each domain, journals are ranked by descending number of Q1 articles in the publication year, then by total article count.")+'</p>')
-    headers = (["Revue","Articles","Part des articles de revue","Période","Q1 à la publication","Part Q1"] if fr else
-               ["Journal","Articles","Share of journal articles","Period","Q1 at publication","Q1 share"])
+    headers = (["Revue","Articles","Part des articles de revue","Période","Q1 à la publication","Part Q1 (classés)"] if fr else
+               ["Journal","Articles","Share of journal articles","Period","Q1 at publication","Q1 share (ranked)"])
     for name,color,js in groups:
         if not js:
             continue
         js=sorted(js,key=lambda rec:(-counts([rec],snapshot)[1],-len(rec[1]),rec[0].casefold()))
-        n,domain_q1,_=counts(js,snapshot)
-        o.append(f'<h3>{esc(name)} <span class="sjr-domain-count">({domain_q1} Q1 / {n})</span></h3>')
+        n,domain_q1,domain_missing=counts(js,snapshot)
+        o.append(f'<h3>{esc(name)} <span class="sjr-domain-count">({domain_q1} Q1 / {n-domain_missing} {('classés' if fr else 'ranked')})</span></h3>')
         rows=[]
         for j,ys in js:
             n,q,miss=counts([(j,ys)],snapshot)
@@ -290,7 +296,7 @@ def render(data, records, config, snapshot, lang):
             href=next((sjr_link(metric(snapshot,j,y)) for y in sorted(set(ys),reverse=True) if sjr_link(metric(snapshot,j,y))),"")
             jtitle=f'<a href="{esc(href)}">{esc(j)}</a>' if href else esc(j)
             qtext=str(q) if miss<n else "—"
-            ratio=percent(q,n,lang) if miss<n else "—"
+            ratio=percent(q,n-miss,lang) if miss<n else "—"
             rows.append(row(jtitle,[str(n),percent(n,total,lang),period,f'<strong>{qtext}</strong>',ratio]))
         o.append(table(headers,rows,name,"sjr-journal-table"))
         o.append('<details class="data-details"><summary>'+("Articles (mention Q1 à l’année de publication)" if fr else "Articles (Q1 in the publication year)")+'</summary>')
@@ -300,12 +306,12 @@ def render(data, records, config, snapshot, lang):
     o.append(conference_table(conferences, lang))
     o.append('<h2>'+("Méthode et sources" if fr else "Method and sources")+'</h2>')
     if fr:
-        o.append(f'<p>Les domaines sont attribués aux revues, non aux articles. Seul le classement Q1 à l’année de publication, dans au moins une catégorie SJR, est retenu. Parmi les {total} articles, {missing} n’ont pas de classement renseigné ; ils restent dans les dénominateurs sans être comptés comme Q1. Un tiret indique une revue dont aucun article ne dispose d’un classement. Les rangs des articles Q1 sont calculés dans la catégorie la plus favorable à partir des scores SJR, avec rang moyen pour les ex æquo ; le dénominateur peut différer de celui du portail. Le quartile qualifie la revue et non la qualité de l’article.</p>')
-        o.append('<p>Corpus des revues : articles effectivement publiés de la bibliographie exhaustive ; prépublications, articles soumis, rapports et communications exclus. Le total des six catégories inclut également les articles de conférence A/A* documentés ; le pourcentage Q1 et les tableaux des revues utilisent uniquement les articles de revue. Les variantes historiques de titres (notamment Ground Water/Groundwater et Physical Review E) sont harmonisées. Sources : <a href="https://www.scimagojr.com/">SCImago Journal &amp; Country Rank</a> (données Scopus) ; pour les années couvertes par le jeu ouvert : Dorado, Alayon, Cabacas, Concepcion et Sandig (2026), <a href="https://doi.org/10.5281/zenodo.22954453">Close to the cutoff: boundary proximity, score sensitivity and the year-to-year mobility of SCImago journal quartiles, 2010–2025</a>, données 1999–2025, licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Sous-ensemble et calculs dérivés pour ce site.</p>')
+        o.append(f'<p>Les domaines sont attribués aux revues, non aux articles. Seul le classement Q1 à l’année de publication, dans au moins une catégorie SJR, est retenu. Parmi les {total} articles de revue, {missing} n’ont pas de classement renseigné ; ils sont inclus dans le total des articles mais exclus du dénominateur des proportions Q1. Un tiret indique une revue dont aucun article ne dispose d’un classement. Les rangs des articles Q1 sont calculés dans la catégorie la plus favorable à partir des scores SJR, avec rang moyen pour les ex æquo ; le dénominateur peut différer de celui du portail. Le quartile qualifie la revue et non la qualité de l’article.</p>')
+        o.append('<p>Corpus des revues : articles effectivement publiés de la bibliographie exhaustive ; prépublications, articles soumis, rapports et communications exclus. Le total des domaines inclut aussi les articles de conférence A/A* documentés. Les pourcentages Q1 des revues portent sur les articles de revue classés ; la proportion globale Q1 ou A/A* réunit les deux indicateurs sans les assimiler. Les variantes historiques de titres (notamment Ground Water/Groundwater et Physical Review E) sont harmonisées. Sources : <a href="https://www.scimagojr.com/">SCImago Journal &amp; Country Rank</a> (données Scopus) ; pour les années couvertes par le jeu ouvert : Dorado, Alayon, Cabacas, Concepcion et Sandig (2026), <a href="https://doi.org/10.5281/zenodo.22954453">Close to the cutoff: boundary proximity, score sensitivity and the year-to-year mobility of SCImago journal quartiles, 2010–2025</a>, données 1999–2025, licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Sous-ensemble et calculs dérivés pour ce site.</p>')
         o.append('<p class="backlink"><a href="bibliographie.html">← Retour à la bibliographie exhaustive</a></p><p class="backlink"><a href="publications-au-fil-du-temps.html">→ Publications au fil du temps</a></p>')
     else:
-        o.append(f'<p>Domains are assigned to journals rather than articles. Only Q1 in at least one SJR category in the publication year is retained. Of the {total} articles, {missing} have unavailable rankings; they remain in denominators without being counted as Q1. A dash indicates a journal for which no article has a ranking. Ranks of Q1 articles are calculated in the most favourable category from SJR scores, using average positions for ties; denominators may differ from the portal. Quartiles describe journals rather than individual article quality.</p>')
-        o.append('<p>Journal corpus: published journal articles from the full bibliography; preprints, submitted papers, reports and conference contributions excluded. The six-category total also includes documented A/A* conference papers; Q1 shares and journal tables use only journal articles. Historical title variants (including Ground Water/Groundwater and Physical Review E) are harmonised. Sources: <a href="https://www.scimagojr.com/">SCImago Journal &amp; Country Rank</a> (Scopus data); for years covered by the open dataset: Dorado, Alayon, Cabacas, Concepcion and Sandig (2026), <a href="https://doi.org/10.5281/zenodo.22954453">Close to the cutoff: boundary proximity, score sensitivity and the year-to-year mobility of SCImago journal quartiles, 2010–2025</a>, data 1999–2025, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Subset and derived calculations for this site.</p>')
+        o.append(f'<p>Domains are assigned to journals rather than articles. Only Q1 in at least one SJR category in the publication year is retained. Of the {total} journal articles, {missing} have unavailable rankings; they are included in total article counts but excluded from Q1 percentage denominators. A dash indicates a journal for which no article has a ranking. Ranks of Q1 articles are calculated in the most favourable category from SJR scores, using average positions for ties; denominators may differ from the portal. Quartiles describe journals rather than individual article quality.</p>')
+        o.append('<p>Journal corpus: published journal articles from the full bibliography; preprints, submitted papers, reports and conference contributions excluded. The domain total also includes documented A/A* conference papers. Q1 journal shares use ranked journal articles; the combined Q1 or A/A* share reports both indicators without treating them as equivalent. Historical title variants (including Ground Water/Groundwater and Physical Review E) are harmonised. Sources: <a href="https://www.scimagojr.com/">SCImago Journal &amp; Country Rank</a> (Scopus data); for years covered by the open dataset: Dorado, Alayon, Cabacas, Concepcion and Sandig (2026), <a href="https://doi.org/10.5281/zenodo.22954453">Close to the cutoff: boundary proximity, score sensitivity and the year-to-year mobility of SCImago journal quartiles, 2010–2025</a>, data 1999–2025, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Subset and derived calculations for this site.</p>')
         o.append('<p class="backlink"><a href="bibliography.html">← Back to the full bibliography</a></p><p class="backlink"><a href="publications-over-time.html">→ Publications over time</a></p>')
     return "\n".join(o)
 
