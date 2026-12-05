@@ -999,6 +999,15 @@
           "entries": [
             {
               "id": "proceedings-references-dans-web-of-knowledge-entries-001",
+              "conference_ranking": {
+                "conference": "ICCS",
+                "conference_title": "International Conference on Computational Science",
+                "publication_year": 2020,
+                "rank": "A",
+                "ranking_year": 2020,
+                "ranking_source": "https://portal.core.edu.au/conf-ranks/952/",
+                "edition_source": "https://www.iccs-meeting.org/iccs2020/"
+              },
               "html": {
                 "fr": "Sallou, J., A. Gauvain, J. Bourcier, B. Combemale, and J.-R. de Dreuzy (2020), <a class=\"bib-link\" href=\"https://link.springer.com/chapter/10.1007/978-3-030-50417-5_11\">Loop Aggregation for Approximate Scientific Computing</a>, Springer International Publishing, Cham., Computational Science – ICCS 2020, doi: 10.1007/978-3-030-50417-5_11",
                 "en": "Sallou, J., A. Gauvain, J. Bourcier, B. Combemale, and J.-R. de Dreuzy (2020), <a class=\"bib-link\" href=\"https://link.springer.com/chapter/10.1007/978-3-030-50417-5_11\">Loop Aggregation for Approximate Scientific Computing</a>, Springer International Publishing, Cham., Computational Science – ICCS 2020, doi: 10.1007/978-3-030-50417-5_11"
@@ -1020,6 +1029,18 @@
             },
             {
               "id": "proceedings-references-dans-web-of-knowledge-entries-004",
+              "conference_ranking": {
+                "conference": "Euro-Par",
+                "conference_title": "International European Conference on Parallel and Distributed Computing",
+                "publication_year": 2007,
+                "rank": "A",
+                "ranking_year": 2008,
+                "ranking_source": "https://portal.core.edu.au/conf-ranks/2022/",
+                "historical_exception": true,
+                "edition_source": "https://doi.org/10.1002/cpe.1390",
+                "accepted": 89,
+                "submitted": 333
+              },
               "html": {
                 "fr": "A. Beaudoin, J.-R. de Dreuzy, J. Erhel (2007), <a class=\"bib-link\" href=\"https://doi.org/10.1007/978-3-540-74466-5_76\">An Efficient Parallel Particle Tracker for Advection-Diffusion Simulations in Heterogeneous Porous Media</a>, in Euro-Par 2007 Parallel Processing, Lecture Notes in Computer Science, vol. 4641, Springer, Berlin, Heidelberg, 717–726.",
                 "en": "A. Beaudoin, J.-R. de Dreuzy, J. Erhel (2007), <a class=\"bib-link\" href=\"https://doi.org/10.1007/978-3-540-74466-5_76\">An Efficient Parallel Particle Tracker for Advection-Diffusion Simulations in Heterogeneous Porous Media</a>, in Euro-Par 2007 Parallel Processing, Lecture Notes in Computer Science, vol. 4641, Springer, Berlin, Heidelberg, 717–726."
