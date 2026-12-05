@@ -25,7 +25,7 @@ class AutomaticBibliographyTests(unittest.TestCase):
             self.assertEqual(path.read_text(encoding="utf-8"), original)
             self.assertTrue(sync_reference_counts(data, path))
             cfg = json.loads(path.read_text(encoding="utf-8"))
-    self.assertEqual(cfg["cv"]["publication_count"], expected["published_articles"] + 1 + len(ranked_conferences(data)))
+            self.assertEqual(cfg["cv"]["publication_count"], expected["published_articles"] + 1 + len(ranked_conferences(data)))
             self.assertEqual(cfg["cv"]["journal_article_count"], expected["published_articles"] + 1)
             self.assertEqual(cfg["cv"]["ranked_conference_count"], len(ranked_conferences(data)))
             self.assertEqual(cfg["bibliography_reference_counts"]["published_articles"], expected["published_articles"] + 1)
