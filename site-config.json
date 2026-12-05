@@ -90,7 +90,9 @@
     "updated": "14 novembre 2026",
     "updated_en": "14 November 2026",
     "updated_short": "novembre 2026",
-    "publication_count": 115
+    "publication_count": 117,
+    "journal_article_count": 115,
+    "ranked_conference_count": 2
   },
   "social_images": {
     "home": {
