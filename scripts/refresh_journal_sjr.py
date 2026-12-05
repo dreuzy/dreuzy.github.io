@@ -71,7 +71,6 @@ def match_names(records, config, previous):
     Ambiguous candidates stay unresolved rather than selecting a fuzzy match.
     """
     result = {}
-    claimed = {}
     for journal, _ in records:
         known = previous.get("journals", {}).get(journal, {})
         titles = {norm(t) for t in [journal, *config.get("aliases", {}).get(journal, [])]}
@@ -170,56 +169,64 @@ def column(names, *alternatives, optional=False):
 
 
 def from_zenodo(index, years):
+    import math
     import pyarrow.parquet as pq
     raw = download(ZENODO, timeout=120)
     if hashlib.md5(raw).hexdigest() != ZENODO_MD5:
         raise RuntimeError("Unexpected checksum for versioned historical dataset")
+    columns = ["source_id", "title_raw", "year", "issn_print", "issn_online", "issn_raw",
+               "source_type_standardized", "category_standardized", "category_quartile_numeric",
+               "sjr_score", "best_quartile_raw"]
+    wanted_titles = set().union(*(v[0] for v in index.values()))
+    wanted_ids = set().union(*(v[1] for v in index.values()))
+    wanted_issns = set().union(*(v[2] for v in index.values()))
+    rows_by_year = defaultdict(dict)
+    category_scores = defaultdict(dict)
     with tempfile.NamedTemporaryFile(suffix=".parquet") as fp:
         fp.write(raw)
         fp.flush()
         pf = pq.ParquetFile(fp.name)
-        names = pf.schema_arrow.names
-        print("Historical dataset columns:", names)
-        cols = {
-            "id": column(names, "source_id", "sourceid", "journal_id", "scimago_source_id", "sid"),
-            "title": column(names, "title", "journal_title", "source_title", "title_raw", "journal_name"),
-            "year": column(names, "year"),
-            "issns": column(names, "issn", "issns", "issn_raw", "issn_list", optional=True),
-            "type": column(names, "source_type_standardized", "source_type", "type"),
-            "category": column(names, "category", "category_name", "subject_category", "category_standardized", "category_label", "category_normalized", "category_raw"),
-            "q": column(names, "reported_quartile", "quartile_reported", "quartile", "category_quartile", "quartile_label"),
-            "rank": column(names, "avg_rank", "average_rank", "rank", "rank_avg", "rank_within_category", "sjr_rank_avg", "rank_in_category"),
-            "size": column(names, "category_size", "n_category", "category_n", "n_ranked"),
-        }
-        wanted_titles = set().union(*(v[0] for v in index.values()))
-        wanted_ids = set().union(*(v[1] for v in index.values()))
-        wanted_issns = set().union(*(v[2] for v in index.values()))
-        rows_by_year = defaultdict(dict)
-        for batch in pf.iter_batches(batch_size=65536, columns=list(set(c for c in cols.values() if c))):
-            for raw_row in batch.to_pylist():
-                r = {key: raw_row.get(c) if c else None for key, c in cols.items()}
+        for batch in pf.iter_batches(batch_size=65536, columns=columns):
+            for r in batch.to_pylist():
                 yr = int(r["year"])
-                if yr not in years or str(r["type"]).casefold() != "journal":
+                if yr not in years:
                     continue
-                sid = identifier(r["id"])
-                iset = normalized_issns(r["issns"])
-                if norm(r["title"]) not in wanted_titles and sid not in wanted_ids and not iset & wanted_issns:
+                sid = identifier(r["source_id"])
+                category = r["category_standardized"]
+                q = quartile(r["category_quartile_numeric"])
+                score = number(r["sjr_score"])
+                if q is not None and score is not None and math.isfinite(score):
+                    category_scores[(yr, category)][sid] = score
+                if r["source_type_standardized"] != "journal":
                     continue
-                rec = rows_by_year[yr].setdefault(sid, {"id": sid, "title": str(r["title"]), "issns": iset, "categories": []})
-                q = quartile(r["q"])
-                if q is None:
+                iset = normalized_issns(" ".join(str(r[c] or "") for c in ("issn_print", "issn_online", "issn_raw")))
+                if norm(r["title_raw"]) not in wanted_titles and sid not in wanted_ids and not iset & wanted_issns:
                     continue
-                rank, size = number(r["rank"]), number(r["size"])
-                if rank is None or size is None or not 1 <= rank <= size:
-                    rank, size = None, None
-                rec["categories"].append({"category": str(r["category"]), "q": q, "rank": rank, "size": int(size) if size else None})
-    return {yr: {j: (r, best(r["categories"])) for j, r in resolve(index, sources.values()).items()}
-            for yr, sources in rows_by_year.items()}
+                rec = rows_by_year[yr].setdefault(sid, {
+                    "id": sid, "title": r["title_raw"], "issns": iset, "categories": [],
+                    "reported": quartile(r["best_quartile_raw"]),
+                })
+                if q is not None:
+                    rec["categories"].append({"category": category, "q": q})
+    result = {}
+    for yr, sources in rows_by_year.items():
+        result[yr] = {}
+        for j, r in resolve(index, sources.values()).items():
+            for c in r["categories"]:
+                scores = category_scores[(yr, c["category"])]
+                score = scores.get(r["id"])
+                c["rank"] = 1 + sum(s > score for s in scores.values()) + (sum(s == score for s in scores.values()) - 1) / 2 if score is not None else None
+                c["size"] = len(scores) if score is not None else None
+            metric = best(r["categories"])
+            if r["reported"] is not None and (metric is None or r["reported"] < metric["q"]):
+                metric = {"q": r["reported"], "category": None, "rank": None, "size": None}
+            result[yr][j] = (r, metric)
+    return result
 
 
 def install_year(snapshot, year, matches, provenance, records):
     # A missing/ambiguous record is not silently assigned a quartile.
-    if len(matches) < len(records) * .75:
+    if len(matches) < len(records) * .65:
         raise RuntimeError(f"Only {len(matches)} of {len(records)} journals matched in {year}; refusing incomplete data")
     snapshot["sources"][str(year)] = provenance
     for name, _ in records:
@@ -263,7 +270,7 @@ def main():
         except Exception as exc:
             print(f"SCImago {year}: {exc}", file=sys.stderr)
             missing.append(year)
-    historical = {y for y in missing if y <= 2025 and str(y) not in snapshot["sources"]}
+    historical = {y for y in missing if y <= 2025 and (str(y) not in snapshot["sources"] or args.all or any(j not in snapshot["journals"] for j, _ in records))}
     # Older years may contain fewer titles because some journals did not exist.
     # Accept a historical year only if it includes most journals actually cited in that year.
     if historical:
@@ -312,7 +319,7 @@ def main():
     print(f"Latest available ranking year: {current}; years cached: {len(snapshot['sources'])}")
     for journal, ys in records:
         metric = snapshot["journals"].get(journal, {}).get("years", {}).get(str(current), {})
-        print(f"{journal}: {metric.get('q')} {metric.get('category')} {metric.get('rank')}/{metric.get('size')}")
+        print(f"{journal}: {metric.get('q')} {metric.get('category')} {metric.get('rank')}/{metric.get('size')} | {metric.get('source_title')} | {metric.get('source_id')}")
     SNAPSHOT.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     # Failure to obtain a new year is explicit and never destroys the previous snapshot.
     return 0

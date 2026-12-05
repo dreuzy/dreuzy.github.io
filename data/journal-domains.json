@@ -82,6 +82,7 @@
   ],
   "aliases": {
     "Groundwater": [
+      "Ground Water",
       "Ground Water"
     ],
     "International Journal of Engineering Sciences": [
@@ -90,16 +91,22 @@
     "TSM – Techniques Sciences Méthodes": [
       "Techniques - Sciences - Methodes",
       "Techniques Sciences Methodes",
-      "TSM"
+      "TSM",
+      "Techniques Sciences Methodes - TSM",
+      "Techniques, Sciences, Methodes",
+      "Techniques Sciences Methodes (TSM)"
     ],
     "Revue des Sciences de l’Eau": [
       "Revue des Sciences de l'Eau",
       "Revue des Sciences de l'Eau / Journal of Water Science",
-      "Journal of Water Science"
+      "Journal of Water Science",
+      "Revue des Sciences de l'Eau/Journal of Water Science",
+      "Revue des Sciences de l'Eau / Journal of Water Science"
     ],
     "Proceedings of the National Academy of Sciences of the United States of America": [
       "Proceedings of the National Academy of Sciences",
-      "PNAS"
+      "PNAS",
+      "Proceedings of the National Academy of Sciences of the United States of America"
     ],
     "Journal of Geophysical Research: Solid Earth": [
       "Journal of Geophysical Research - Solid Earth",
@@ -112,7 +119,11 @@
       "Physical Review E - Statistical, Nonlinear, and Soft Matter Physics",
       "Physical Review E, Statistical, Nonlinear, and Soft Matter Physics",
       "Physical Review E - Statistical Physics, Plasmas, Fluids, and Related Interdisciplinary Topics",
-      "Physical Review E: Statistical, Nonlinear, and Soft Matter Physics"
+      "Physical Review E: Statistical, Nonlinear, and Soft Matter Physics",
+      "Physical Review E - Statistical Physics, Plasmas, Fluids, and Related Interdisciplinary Topics",
+      "Physical Review E: Statistical Physics, Plasmas, Fluids, and Related Interdisciplinary Topics",
+      "Physical Review E - Statistical, Nonlinear, and Soft Matter Physics",
+      "Physical Review E - Statistical, Nonlinear, and Soft Matter Physics (2000-2015)"
     ],
     "Soil Biology and Biochemistry": [
       "Soil Biology & Biochemistry"
@@ -133,21 +144,14 @@
       "Geologues"
     ]
   },
-  "source_ids": {
-    "TSM – Techniques Sciences Méthodes": [
-      "25880"
-    ],
-    "Journal of Geophysical Research: Solid Earth": [
-      "21100855886"
-    ]
-  },
+  "source_ids": {},
   "issns": {
-    "TSM – Techniques Sciences Méthodes": [
-      "02997258"
-    ],
     "Journal of Geophysical Research: Solid Earth": [
       "21699313",
       "21699356"
+    ],
+    "TSM – Techniques Sciences Méthodes": [
+      "02997258"
     ]
   }
 }
