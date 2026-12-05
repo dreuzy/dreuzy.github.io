@@ -8,6 +8,14 @@
         "19627"
       ],
       "years": {
+        "2000": {
+          "category": "Water Science and Technology",
+          "q": 1,
+          "rank": 8.0,
+          "size": 157,
+          "source_id": "19627",
+          "source_title": "Advances in Water Resources"
+        },
         "2001": {
           "category": "Water Science and Technology",
           "q": 1,
@@ -211,6 +219,14 @@
         "25142"
       ],
       "years": {
+        "2000": {
+          "category": null,
+          "q": null,
+          "rank": null,
+          "size": null,
+          "source_id": "25142",
+          "source_title": "Applicable Analysis"
+        },
         "2001": {
           "category": null,
           "q": null,
@@ -414,6 +430,14 @@
         "24615"
       ],
       "years": {
+        "2000": {
+          "category": "Pollution",
+          "q": 1,
+          "rank": 14.5,
+          "size": 78,
+          "source_id": "24615",
+          "source_title": "Applied Geochemistry"
+        },
         "2001": {
           "category": "Pollution",
           "q": 1,
@@ -616,6 +640,14 @@
         "96119"
       ],
       "years": {
+        "2000": {
+          "category": "Agricultural and Biological Sciences (miscellaneous)",
+          "q": 1,
+          "rank": 20.0,
+          "size": 147,
+          "source_id": "96119",
+          "source_title": "Applied Soil Ecology"
+        },
         "2001": {
           "category": "Agricultural and Biological Sciences (miscellaneous)",
           "q": 1,
@@ -819,6 +851,14 @@
         "40981"
       ],
       "years": {
+        "2000": {
+          "category": "Agronomy and Crop Science",
+          "q": 1,
+          "rank": 9.0,
+          "size": 158,
+          "source_id": "40981",
+          "source_title": "Biology and Fertility of Soils"
+        },
         "2001": {
           "category": "Agronomy and Crop Science",
           "q": 1,
@@ -1021,6 +1061,14 @@
         "110327"
       ],
       "years": {
+        "2000": {
+          "category": "Information Systems",
+          "q": 1,
+          "rank": 31.0,
+          "size": 127,
+          "source_id": "110327",
+          "source_title": "Computers and Geosciences"
+        },
         "2001": {
           "category": "Computers in Earth Sciences",
           "q": 2,
@@ -1223,6 +1271,14 @@
         "22580"
       ],
       "years": {
+        "2000": {
+          "category": "Earth and Planetary Sciences (miscellaneous)",
+          "q": 1,
+          "rank": 9.0,
+          "size": 304,
+          "source_id": "22580",
+          "source_title": "Earth-Science Reviews"
+        },
         "2001": {
           "category": "Earth and Planetary Sciences (miscellaneous)",
           "q": 1,
@@ -1426,6 +1482,14 @@
         "23274"
       ],
       "years": {
+        "2000": {
+          "category": "Ecological Modeling",
+          "q": 1,
+          "rank": 4.0,
+          "size": 13,
+          "source_id": "23274",
+          "source_title": "Ecological Modelling"
+        },
         "2001": {
           "category": "Ecological Modeling",
           "q": 1,
@@ -1629,6 +1693,14 @@
         "20343"
       ],
       "years": {
+        "2000": {
+          "category": "Ecology",
+          "q": 1,
+          "rank": 7.0,
+          "size": 200,
+          "source_id": "20343",
+          "source_title": "Ecosystems"
+        },
         "2001": {
           "category": "Environmental Chemistry",
           "q": 1,
@@ -1832,6 +1904,14 @@
         "25870"
       ],
       "years": {
+        "2000": {
+          "category": "Geochemistry and Petrology",
+          "q": 1,
+          "rank": 5.0,
+          "size": 88,
+          "source_id": "25870",
+          "source_title": "Geochimica et Cosmochimica Acta"
+        },
         "2001": {
           "category": "Geochemistry and Petrology",
           "q": 1,
@@ -2034,6 +2114,14 @@
         "22645"
       ],
       "years": {
+        "2000": {
+          "category": "Geotechnical Engineering and Engineering Geology",
+          "q": 1,
+          "rank": 24.0,
+          "size": 134,
+          "source_id": "22645",
+          "source_title": "Geothermics"
+        },
         "2001": {
           "category": "Geotechnical Engineering and Engineering Geology",
           "q": 1,
@@ -2237,6 +2325,14 @@
         "29460"
       ],
       "years": {
+        "2000": {
+          "category": "Water Science and Technology",
+          "q": 1,
+          "rank": 9.0,
+          "size": 157,
+          "source_id": "29460",
+          "source_title": "Ground Water"
+        },
         "2001": {
           "category": "Water Science and Technology",
           "q": 1,
@@ -2543,6 +2639,14 @@
         "29466"
       ],
       "years": {
+        "2000": {
+          "category": "Earth and Planetary Sciences (miscellaneous)",
+          "q": 1,
+          "rank": 54.0,
+          "size": 304,
+          "source_id": "29466",
+          "source_title": "Hydrogeology Journal"
+        },
         "2001": {
           "category": "Earth and Planetary Sciences (miscellaneous)",
           "q": 1,
@@ -2746,6 +2850,14 @@
         "29467"
       ],
       "years": {
+        "2000": {
+          "category": "Water Science and Technology",
+          "q": 1,
+          "rank": 12.0,
+          "size": 157,
+          "source_id": "29467",
+          "source_title": "Hydrological Processes"
+        },
         "2001": {
           "category": "Water Science and Technology",
           "q": 1,
@@ -2949,6 +3061,14 @@
         "29472"
       ],
       "years": {
+        "2000": {
+          "category": "Earth and Planetary Sciences (miscellaneous)",
+          "q": 1,
+          "rank": 44.0,
+          "size": 304,
+          "source_id": "29472",
+          "source_title": "Hydrology and Earth System Sciences"
+        },
         "2001": {
           "category": "Earth and Planetary Sciences (miscellaneous)",
           "q": 1,
@@ -3152,6 +3272,14 @@
         "17339"
       ],
       "years": {
+        "2000": {
+          "category": "Control and Systems Engineering",
+          "q": 1,
+          "rank": 1.0,
+          "size": 130,
+          "source_id": "17339",
+          "source_title": "IEEE Transactions on Automatic Control"
+        },
         "2001": {
           "category": "Control and Systems Engineering",
           "q": 1,
@@ -3355,6 +3483,14 @@
         "16214"
       ],
       "years": {
+        "2000": {
+          "category": "Geotechnical Engineering and Engineering Geology",
+          "q": 1,
+          "rank": 2.0,
+          "size": 134,
+          "source_id": "16214",
+          "source_title": "International Journal for Numerical and Analytical Methods in Geomechanics"
+        },
         "2001": {
           "category": "Geotechnical Engineering and Engineering Geology",
           "q": 1,
@@ -3557,6 +3693,14 @@
         "27524"
       ],
       "years": {
+        "2000": {
+          "category": "Economic Geology",
+          "q": 1,
+          "rank": 6.0,
+          "size": 27,
+          "source_id": "27524",
+          "source_title": "International Journal of Coal Geology"
+        },
         "2001": {
           "category": "Economic Geology",
           "q": 1,
@@ -3759,6 +3903,14 @@
         "12349"
       ],
       "years": {
+        "2000": {
+          "category": "Engineering (miscellaneous)",
+          "q": 1,
+          "rank": 13.0,
+          "size": 296,
+          "source_id": "12349",
+          "source_title": "International Journal of Engineering Science"
+        },
         "2001": {
           "category": "Engineering (miscellaneous)",
           "q": 1,
@@ -3962,6 +4114,14 @@
         "13191"
       ],
       "years": {
+        "2000": {
+          "category": "Computer Science Applications",
+          "q": 1,
+          "rank": 4.0,
+          "size": 242,
+          "source_id": "13191",
+          "source_title": "Journal of Computational Physics"
+        },
         "2001": {
           "category": "Computer Science Applications",
           "q": 1,
@@ -4165,6 +4325,14 @@
         "23997"
       ],
       "years": {
+        "2000": {
+          "category": "Water Science and Technology",
+          "q": 1,
+          "rank": 10.0,
+          "size": 157,
+          "source_id": "23997",
+          "source_title": "Journal of Contaminant Hydrology"
+        },
         "2001": {
           "category": "Water Science and Technology",
           "q": 1,
@@ -4368,6 +4536,14 @@
         "21100855886"
       ],
       "years": {
+        "2000": {
+          "category": "Earth and Planetary Sciences (miscellaneous)",
+          "q": 1,
+          "rank": 3.0,
+          "size": 304,
+          "source_id": "21100855886",
+          "source_title": "Journal of Geophysical Research: Solid Earth"
+        },
         "2001": {
           "category": "Geochemistry and Petrology",
           "q": 1,
@@ -4570,6 +4746,14 @@
         "50089"
       ],
       "years": {
+        "2000": {
+          "category": "Water Science and Technology",
+          "q": 1,
+          "rank": 11.0,
+          "size": 157,
+          "source_id": "50089",
+          "source_title": "Journal of Hydrology"
+        },
         "2001": {
           "category": "Water Science and Technology",
           "q": 1,
@@ -5065,6 +5249,134 @@
         "21100855841"
       ],
       "years": {
+        "2000": {
+          "category": "Condensed Matter Physics",
+          "q": 1,
+          "rank": 15.0,
+          "size": 315,
+          "source_id": "21100855841",
+          "source_title": "Physical Review E"
+        },
+        "2001": {
+          "category": "Condensed Matter Physics",
+          "q": 1,
+          "rank": 21.0,
+          "size": 321,
+          "source_id": "21100855841",
+          "source_title": "Physical Review E"
+        },
+        "2002": {
+          "category": "Condensed Matter Physics",
+          "q": 1,
+          "rank": 36.0,
+          "size": 331,
+          "source_id": "21100855841",
+          "source_title": "Physical Review E"
+        },
+        "2003": {
+          "category": "Condensed Matter Physics",
+          "q": 1,
+          "rank": 53.0,
+          "size": 339,
+          "source_id": "21100855841",
+          "source_title": "Physical Review E"
+        },
+        "2004": {
+          "category": "Condensed Matter Physics",
+          "q": 1,
+          "rank": 58.0,
+          "size": 351,
+          "source_id": "21100855841",
+          "source_title": "Physical Review E"
+        },
+        "2006": {
+          "category": "Condensed Matter Physics",
+          "q": 1,
+          "rank": 63.0,
+          "size": 368,
+          "source_id": "21100855841",
+          "source_title": "Physical Review E"
+        },
+        "2007": {
+          "category": "Condensed Matter Physics",
+          "q": 1,
+          "rank": 41.0,
+          "size": 374,
+          "source_id": "21100855841",
+          "source_title": "Physical Review E"
+        },
+        "2008": {
+          "category": "Condensed Matter Physics",
+          "q": 1,
+          "rank": 25.0,
+          "size": 382,
+          "source_id": "21100855841",
+          "source_title": "Physical Review E"
+        },
+        "2009": {
+          "category": "Condensed Matter Physics",
+          "q": 1,
+          "rank": 31.0,
+          "size": 384,
+          "source_id": "21100855841",
+          "source_title": "Physical Review E"
+        },
+        "2010": {
+          "category": "Condensed Matter Physics",
+          "q": 1,
+          "rank": 33.0,
+          "size": 394,
+          "source_id": "21100855841",
+          "source_title": "Physical Review E"
+        },
+        "2011": {
+          "category": "Condensed Matter Physics",
+          "q": 1,
+          "rank": 43.0,
+          "size": 396,
+          "source_id": "21100855841",
+          "source_title": "Physical Review E"
+        },
+        "2012": {
+          "category": "Condensed Matter Physics",
+          "q": 1,
+          "rank": 49.0,
+          "size": 400,
+          "source_id": "21100855841",
+          "source_title": "Physical Review E"
+        },
+        "2013": {
+          "category": "Condensed Matter Physics",
+          "q": 1,
+          "rank": 48.0,
+          "size": 397,
+          "source_id": "21100855841",
+          "source_title": "Physical Review E"
+        },
+        "2014": {
+          "category": "Condensed Matter Physics",
+          "q": 1,
+          "rank": 56.0,
+          "size": 395,
+          "source_id": "21100855841",
+          "source_title": "Physical Review E"
+        },
+        "2015": {
+          "category": "Condensed Matter Physics",
+          "q": 1,
+          "rank": 59.0,
+          "size": 397,
+          "source_id": "21100855841",
+          "source_title": "Physical Review E"
+        },
+        "2016": {
+          "category": "Condensed Matter Physics",
+          "q": 1,
+          "rank": 48.0,
+          "size": 399,
+          "source_id": "21100855841",
+          "source_title": "Physical Review E"
+        },
         "2017": {
           "category": "Condensed Matter Physics",
           "q": 1,
@@ -5148,6 +5460,14 @@
         "21121"
       ],
       "years": {
+        "2000": {
+          "category": "Multidisciplinary",
+          "q": 1,
+          "rank": 3.0,
+          "size": 59,
+          "source_id": "21121",
+          "source_title": "Proceedings of the National Academy of Sciences of the United States of America"
+        },
         "2001": {
           "category": "Multidisciplinary",
           "q": 1,
@@ -5522,6 +5842,14 @@
         "29624"
       ],
       "years": {
+        "2000": {
+          "category": "Water Science and Technology",
+          "q": 2,
+          "rank": 57.0,
+          "size": 157,
+          "source_id": "29624",
+          "source_title": "Revue des Sciences de l'Eau"
+        },
         "2001": {
           "category": "Water Science and Technology",
           "q": 2,
@@ -5709,6 +6037,14 @@
         "26425"
       ],
       "years": {
+        "2000": {
+          "category": "Computational Mathematics",
+          "q": 1,
+          "rank": 3.0,
+          "size": 52,
+          "source_id": "26425",
+          "source_title": "SIAM Journal on Scientific Computing"
+        },
         "2001": {
           "category": "Applied Mathematics",
           "q": 1,
@@ -5912,6 +6248,14 @@
         "25349"
       ],
       "years": {
+        "2000": {
+          "category": "Environmental Engineering",
+          "q": 1,
+          "rank": 3.0,
+          "size": 61,
+          "source_id": "25349",
+          "source_title": "Science of the Total Environment"
+        },
         "2001": {
           "category": "Waste Management and Disposal",
           "q": 1,
@@ -6114,6 +6458,14 @@
         "14802"
       ],
       "years": {
+        "2000": {
+          "category": "Soil Science",
+          "q": 1,
+          "rank": 7.0,
+          "size": 63,
+          "source_id": "14802",
+          "source_title": "Soil Biology and Biochemistry"
+        },
         "2001": {
           "category": "Soil Science",
           "q": 1,
@@ -6487,6 +6839,14 @@
         "25880"
       ],
       "years": {
+        "2000": {
+          "category": "Ocean Engineering",
+          "q": 2,
+          "rank": 45.5,
+          "size": 103,
+          "source_id": "25880",
+          "source_title": "Techniques - Sciences - Methodes"
+        },
         "2001": {
           "category": "Ocean Engineering",
           "q": 2,
@@ -6690,6 +7050,14 @@
         "21973"
       ],
       "years": {
+        "2000": {
+          "category": "Chemical Engineering (miscellaneous)",
+          "q": 1,
+          "rank": 36.0,
+          "size": 335,
+          "source_id": "21973",
+          "source_title": "Transport in Porous Media"
+        },
         "2001": {
           "category": "Chemical Engineering (miscellaneous)",
           "q": 1,
@@ -7087,6 +7455,14 @@
         "18854"
       ],
       "years": {
+        "2000": {
+          "category": "Water Science and Technology",
+          "q": 1,
+          "rank": 1.0,
+          "size": 157,
+          "source_id": "18854",
+          "source_title": "Water Resources Research"
+        },
         "2001": {
           "category": "Water Science and Technology",
           "q": 1,
@@ -7284,6 +7660,11 @@
   },
   "schema": 1,
   "sources": {
+    "2000": {
+      "kind": "zenodo",
+      "url": "https://doi.org/10.5281/zenodo.22954453",
+      "version": "1.0.0"
+    },
     "2001": {
       "kind": "zenodo",
       "url": "https://doi.org/10.5281/zenodo.22954453",
