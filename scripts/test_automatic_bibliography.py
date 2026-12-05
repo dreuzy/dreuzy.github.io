@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from build_static_bibliography import load_data, reference_counts, sync_reference_counts
 from refresh_journal_sjr import refresh_targets, ROOT
-from build_publications_by_journal import ranked_conferences
+from build_publications_by_journal import ranked_conferences, metric, counts, provisional_counts
 
 
 class AutomaticBibliographyTests(unittest.TestCase):
@@ -42,6 +42,23 @@ class AutomaticBibliographyTests(unittest.TestCase):
         entry["conference_ranking"]["historical_exception"] = False
         with self.assertRaises(RuntimeError):
             ranked_conferences(data)
+
+    def test_provisional_rankings_replaced_by_exact_year(self):
+        snapshot = {"sources": {"2024": {}, "2025": {}}, "journals": {
+            "Known": {"years": {"2025": {"q": 1}}},
+            "Other": {"years": {"2025": {"q": 2}}},
+        }}
+        records = [("Known", [2024, 2025, 2026]), ("Other", [2026])]
+        self.assertEqual(metric(snapshot, "Known", 2024), {})
+        self.assertEqual(metric(snapshot, "Known", 2026), {"q": 1, "ranking_year": 2025})
+        self.assertEqual(counts(records, snapshot), (4, 2, 1))
+        self.assertEqual(provisional_counts(records, snapshot), {(2026, 2025): 2})
+        snapshot["sources"]["2026"] = {}
+        snapshot["journals"]["Known"]["years"]["2026"] = {"q": 2}
+        self.assertEqual(metric(snapshot, "Known", 2026), {"q": 2, "ranking_year": 2026})
+        self.assertEqual(metric(snapshot, "Other", 2026), {})
+        self.assertEqual(counts(records, snapshot), (4, 1, 2))
+        self.assertEqual(provisional_counts(records, snapshot), {})
 
     def test_missing_pair_in_cached_year_and_unreleased_year(self):
         records = [("Known", [2024, 2025, 2026]), ("New", [2024])]
