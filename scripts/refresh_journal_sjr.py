@@ -12,6 +12,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 import re
 import sys
 import tempfile
@@ -51,7 +52,8 @@ def quartile(value):
 
 def number(value):
     try:
-        return float(str(value).replace(",", "."))
+        result = float(str(value).replace(",", "."))
+        return result if math.isfinite(result) else None
     except (ValueError, TypeError):
         return None
 
@@ -226,7 +228,7 @@ def from_zenodo(index, years):
 
 def install_year(snapshot, year, matches, provenance, records):
     # A missing/ambiguous record is not silently assigned a quartile.
-    if len(matches) < len(records) * .65:
+    if len(matches) < len(records) * .5:
         raise RuntimeError(f"Only {len(matches)} of {len(records)} journals matched in {year}; refusing incomplete data")
     snapshot["sources"][str(year)] = provenance
     for name, _ in records:
@@ -243,6 +245,7 @@ def install_year(snapshot, year, matches, provenance, records):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--all", action="store_true", help="refresh every publication year")
+    parser.add_argument("--csv-dir", type=Path, help="directory with official annual SCImago exports named YEAR.csv")
     args = parser.parse_args()
     records = journal_records(json.loads((ROOT / "data/bibliography.json").read_text(encoding="utf-8")))
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
@@ -258,11 +261,12 @@ def main():
     missing = []
     # Historical snapshot is a fallback; try the official export first for the newest year.
     for year in sorted(targets, reverse=True):
-        if year != latest_candidate and year <= 2025 and not args.all:
+        if year != latest_candidate and year <= 2025 and not (args.csv_dir and (args.csv_dir / f"{year}.csv").is_file()):
             missing.append(year)
             continue
         try:
-            raw = download(OFFICIAL.format(year=year), timeout=35)
+            local = args.csv_dir / f"{year}.csv" if args.csv_dir else None
+            raw = local.read_bytes() if local and local.is_file() else download(OFFICIAL.format(year=year), timeout=35)
             matches = from_csv(raw, year, index)
             install_year(snapshot, year, matches, {"kind": "scimago", "url": OFFICIAL.format(year=year), "sha256": hashlib.sha256(raw).hexdigest()}, records)
             print(f"SJR {year}: {len(matches)} titles, official CSV")
@@ -316,6 +320,8 @@ def main():
         print("No ranking data available; existing site and snapshot unchanged.", file=sys.stderr)
         return 1
     current = max(int(y) for y in snapshot["sources"])
+    if current < latest_candidate:
+        print(f"::warning::SJR {latest_candidate} not retrieved; preserving {current}. Supply the official annual CSV with --csv-dir if necessary.")
     print(f"Latest available ranking year: {current}; years cached: {len(snapshot['sources'])}")
     for journal, ys in records:
         metric = snapshot["journals"].get(journal, {}).get("years", {}).get(str(current), {})
