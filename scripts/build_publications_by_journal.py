@@ -291,7 +291,7 @@ def render(data, records, config, snapshot, lang):
     else:
         o.append(f'<p class="sjr-highlight"><strong>{qualified} / {classified} ({percent(qualified,classified,lang)})</strong> papers in Q1 journals or A/A* conferences, among papers with a documented ranking. '
                  f'Including {q1} / {known} Q1 journal articles ({percent(q1,known,lang)}). Unranked journal articles excluded from percentages: {missing}.</p>')
-    o.append('<h2>'+("Grands domaines scientifiques" if fr else "Major scientific domains")+'</h2>')
+    o.append('<h2>'+("Domaines scientifiques" if fr else "Scientific domains")+'</h2>')
     o.append('<p>'+("Répartition des articles de revue et des articles de conférence A/A* retenus." if fr else "Distribution of journal articles and selected A/A* conference papers.")+'</p>')
     series = [(name, color, [sum(ys.count(y) for _,ys in js) for y in years]) for name,color,js in groups]
     conference_name = "Informatique — conférences A/A*" if fr else "Computer science — A/A* conferences"
