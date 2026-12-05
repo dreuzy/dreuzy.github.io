@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 from build_static_bibliography import load_data, reference_counts, sync_reference_counts
 from refresh_journal_sjr import refresh_targets, ROOT
+from build_publications_by_journal import ranked_conferences
 
 
 class AutomaticBibliographyTests(unittest.TestCase):
@@ -27,6 +28,19 @@ class AutomaticBibliographyTests(unittest.TestCase):
             self.assertEqual(cfg["cv"]["publication_count"], expected["published_articles"] + 1)
             self.assertEqual(cfg["bibliography_reference_counts"]["published_articles"], expected["published_articles"] + 1)
             self.assertFalse(sync_reference_counts(data, path, check=True))
+
+    def test_ranked_conferences_are_published_and_documented(self):
+        data = load_data()
+        selected = ranked_conferences(data)
+        self.assertEqual(len(selected), 2)
+        self.assertEqual({info["conference"] for _, info in selected}, {"ICCS", "Euro-Par"})
+        self.assertTrue(all(info["rank"] in ("A", "A*") for _, info in selected))
+        sec = next(s for s in data["sections"] if s["id"] == "proceedings-references-dans-web-of-knowledge")
+        group = next(g for g in sec["groups"] if g["id"] == "entries")
+        entry = next(e for e in group["entries"] if e.get("conference_ranking", {}).get("conference") == "Euro-Par")
+        entry["conference_ranking"]["historical_exception"] = False
+        with self.assertRaises(RuntimeError):
+            ranked_conferences(data)
 
     def test_missing_pair_in_cached_year_and_unreleased_year(self):
         records = [("Known", [2024, 2025, 2026]), ("New", [2024])]

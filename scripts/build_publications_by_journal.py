@@ -182,35 +182,101 @@ def article_list(data, journal, snapshot, lang):
     return "<ul class=\"sjr-articles\">" + "".join(v for _,_,v in out) + "</ul>"
 
 
+def ranked_conferences(data):
+    """Select published full conference articles with explicitly documented A/A* ranks.
+
+    An exceptionally near historical ranking can be recorded only with a
+    separate contemporary source documenting selectivity; it is never
+    represented as a ranking from the publication year.
+    """
+    section = next(s for s in data["sections"] if s["id"] == "proceedings-references-dans-web-of-knowledge")
+    published = next(g for g in section["groups"] if g["id"] == "entries")
+    selected = []
+    for entry in published["entries"]:
+        info = entry.get("conference_ranking")
+        if not info or info.get("rank") not in ("A", "A*"):
+            continue
+        year, ranking_year = info["publication_year"], info["ranking_year"]
+        for lang in ("fr", "en"):
+            citation = BeautifulSoup(entry["html"][lang], "html.parser")
+            m = re.search(r"\((19\d{2}|20\d{2})\)", citation.get_text(" ", strip=True))
+            if not m or int(m.group(1)) != year:
+                raise RuntimeError(f"Conference publication year mismatch: {entry['id']} ({lang})")
+        if not info["ranking_source"].startswith("https://portal.core.edu.au/"):
+            raise RuntimeError(f"Missing official CORE/ICORE source: {entry['id']}")
+        if ranking_year > year:
+            if not (info.get("historical_exception") and ranking_year == year + 1
+                    and info.get("edition_source") and 0 < info.get("accepted", 0) <= info.get("submitted", 0)):
+                raise RuntimeError(f"Unjustified later conference ranking: {entry['id']}")
+        selected.append((entry, info))
+    return sorted(selected, key=lambda x: (x[1]["rank"] != "A*", -x[1]["publication_year"], x[1]["conference"]))
+
+
+def conference_table(selected, lang):
+    fr = lang == "fr"
+    title = "Informatique — conférences A et A*" if fr else "Computer science — A and A* conferences"
+    out = [f'<h2 id="ranked-conferences">{esc(title)}</h2>']
+    n = len(selected)
+    out.append(f'<p><strong>{n}</strong> ' + ("articles publiés dans des actes de conférences internationales, distincts des articles de revue." if fr else "published papers in international conference proceedings, distinct from journal articles.") + '</p>')
+    rows = []
+    for entry, info in selected:
+        citation = BeautifulSoup(entry["html"][lang], "html.parser")
+        a = citation.select_one("a.bib-link") or citation.select_one("a")
+        paper = esc(a.get_text(" ", strip=True)) if a else esc(citation.get_text(" ", strip=True))
+        if a and str(a.get("href", "")).startswith("https://"):
+            paper = f'<a href="{esc(a["href"])}">{paper}</a>'
+        venue = f'{esc(info["conference"])} {info["publication_year"]}<br/><small>{esc(info["conference_title"])}</small>'
+        rank = f'<strong>{esc(info["rank"])}</strong> · <a href="{esc(info["ranking_source"])}">CORE/ICORE {info["ranking_year"]}</a>'
+        if info["ranking_year"] > info["publication_year"]:
+            rank += " (" + ("premier classement disponible, postérieur d’un an" if fr else "first available ranking, one year later") + ")"
+        note = ""
+        if info.get("submitted"):
+            n, total = info["accepted"], info["submitted"]
+            note = f'{n}/{total} ({percent(n,total,lang)}) ' + ("articles acceptés" if fr else "papers accepted")
+        if info.get("edition_source"):
+            note = (note + " · " if note else "") + f'<a href="{esc(info["edition_source"])}">' + ("Source de l’édition" if fr else "Edition source") + "</a>"
+        rows.append(row(venue,[paper,rank,note or "—"]))
+    if rows:
+        out.append(table(["Conférence","Article","Classement","Source / sélectivité"] if fr else ["Conference","Paper","Rank","Source / selectivity"], rows, title, "sjr-conference-table"))
+    out.append('<p><small>'+("Seuls les articles publiés, documentés A ou A* dans CORE/ICORE au millésime de publication ou dans le dernier millésime antérieur disponible, sont retenus. Exception historique explicite : Euro-Par 2007, classée A en 2008 et dont la sélectivité de 2007 est documentée. Les articles soumis, les autres proceedings et les abstracts ne sont pas inclus. A/A* et Q1 sont des indicateurs distincts." if fr else "Only published papers documented as A or A* in CORE/ICORE in the publication year or the last available earlier ranking are counted. Explicit historical exception: Euro-Par 2007, ranked A in 2008, with documented selectivity in 2007. Submitted papers, other proceedings and abstracts are excluded. A/A* and Q1 are distinct indicators.")+'</small></p>')
+    return "\n".join(out)
+
+
 def render(data, records, config, snapshot, lang):
     fr = lang == "fr"
     years_all = [y for _, ys in records for y in ys]
     total = len(years_all)
     if not total:
         raise RuntimeError("The published-article group is empty.")
-    years = list(range(min(years_all), max(years_all)+1))
+    conferences = ranked_conferences(data)
+    conference_years = [info["publication_year"] for _, info in conferences]
+    combined_total = total + len(conferences)
+    years = list(range(min(years_all + conference_years), max(years_all + conference_years)+1))
     groups = group_data(records, config, lang)
     _, q1, missing = counts(records, snapshot)
-    summary = f"{total} articles publiés dans {len(records)} revues entre {years[0]} et {years[-1]}." if fr else f"{total} published articles across {len(records)} journals from {years[0]} to {years[-1]}."
+    summary = (f"{combined_total} publications retenues : {total} articles dans {len(records)} revues et {len(conferences)} articles dans des conférences A/A*, entre {years[0]} et {years[-1]}." if fr else f"{combined_total} selected publications: {total} articles in {len(records)} journals and {len(conferences)} papers in A/A* conferences, from {years[0]} to {years[-1]}.")
     o = [f'<p class="lead journal-summary">{summary}</p>']
     o.append(f'<p class="sjr-highlight"><strong>{q1} / {total} ({percent(q1,total,lang)})</strong> '+
              ('articles dans des revues Q1 dans au moins une catégorie SJR à leur année de publication.' if fr else
               'articles in journals ranked Q1 in at least one SJR category in their publication year.')+"</p>")
     o.append('<h2>'+("Grands domaines scientifiques" if fr else "Major scientific domains")+'</h2>')
-    for name, color, js in groups:
-        n = sum(len(ys) for _,ys in js)
-        o.append(f'<div class="sjr-domain-bar"><span>{esc(name)}</span><strong>{n} · {percent(n,total,lang)}</strong>'
-                 f'<div class="sjr-bar-track"><span style="width:{100*n/total:.4f}%;background:{esc(color)}"></span></div></div>')
+    o.append('<p>'+("Répartition des articles de revue et des articles de conférence A/A* retenus." if fr else "Distribution of journal articles and selected A/A* conference papers.")+'</p>')
     series = [(name, color, [sum(ys.count(y) for _,ys in js) for y in years]) for name,color,js in groups]
+    conference_name = "Informatique — conférences A/A*" if fr else "Computer science — A/A* conferences"
+    series.append((conference_name, "#596c92", [conference_years.count(y) for y in years]))
+    for name, color, values in series:
+        n = sum(values)
+        o.append(f'<div class="sjr-domain-bar"><span>{esc(name)}</span><strong>{n} · {percent(n,combined_total,lang)}</strong>'
+                 f'<div class="sjr-bar-track"><span style="width:{100*n/combined_total:.4f}%;background:{esc(color)}"></span></div></div>')
     o.append('<h2>'+("Évolution des domaines" if fr else "Evolution by domain")+'</h2>')
-    o.append(stacked_chart(years, series, lang, "Articles par an — moyenne mobile centrée sur cinq ans" if fr else "Articles per year — centred five-year moving average", smooth=True))
+    o.append(stacked_chart(years, series, lang, "Articles de revue et de conférence A/A* par an — moyenne mobile centrée sur cinq ans" if fr else "Journal articles and A/A* conference papers per year — centred five-year moving average", smooth=True))
     annual_rows = [row(str(y), [str(v[i]) for _,_,v in series]+[str(sum(v[i] for _,_,v in series))]) for i,y in enumerate(years)]
     o.append('<details class="data-details"><summary>'+("Données annuelles exactes par domaine" if fr else "Exact annual counts by domain")+'</summary>'+
              table(["Année" if fr else "Year"]+[n for n,_,_ in series]+["Total"],annual_rows,"Articles par année" if fr else "Articles per year")+'</details>')
     o.append('<h2>'+("Revues par domaine" if fr else "Journals by domain")+'</h2>')
     o.append('<p>'+("Dans chaque domaine, les revues sont classées par nombre décroissant d’articles Q1 à l’année de publication, puis par nombre total d’articles." if fr else "Within each domain, journals are ranked by descending number of Q1 articles in the publication year, then by total article count.")+'</p>')
-    headers = (["Revue","Articles","Part du total","Période","Q1 à la publication","Part Q1"] if fr else
-               ["Journal","Articles","Share of total","Period","Q1 at publication","Q1 share"])
+    headers = (["Revue","Articles","Part des articles de revue","Période","Q1 à la publication","Part Q1"] if fr else
+               ["Journal","Articles","Share of journal articles","Period","Q1 at publication","Q1 share"])
     for name,color,js in groups:
         if not js:
             continue
@@ -231,14 +297,15 @@ def render(data, records, config, snapshot, lang):
         for j,ys in js:
             o.append(f'<h4>{esc(j)}</h4>'+article_list(data,j,snapshot,lang))
         o.append("</details>")
+    o.append(conference_table(conferences, lang))
     o.append('<h2>'+("Méthode et sources" if fr else "Method and sources")+'</h2>')
     if fr:
         o.append(f'<p>Les domaines sont attribués aux revues, non aux articles. Seul le classement Q1 à l’année de publication, dans au moins une catégorie SJR, est retenu. Parmi les {total} articles, {missing} n’ont pas de classement renseigné ; ils restent dans les dénominateurs sans être comptés comme Q1. Un tiret indique une revue dont aucun article ne dispose d’un classement. Les rangs des articles Q1 sont calculés dans la catégorie la plus favorable à partir des scores SJR, avec rang moyen pour les ex æquo ; le dénominateur peut différer de celui du portail. Le quartile qualifie la revue et non la qualité de l’article.</p>')
-        o.append('<p>Corpus : articles effectivement publiés de la bibliographie exhaustive ; prépublications, articles soumis, rapports et communications exclus. Les variantes historiques de titres (notamment Ground Water/Groundwater et Physical Review E) sont harmonisées. Sources : <a href="https://www.scimagojr.com/">SCImago Journal &amp; Country Rank</a> (données Scopus) ; pour les années couvertes par le jeu ouvert : Dorado, Alayon, Cabacas, Concepcion et Sandig (2026), <a href="https://doi.org/10.5281/zenodo.22954453">Close to the cutoff: boundary proximity, score sensitivity and the year-to-year mobility of SCImago journal quartiles, 2010–2025</a>, données 1999–2025, licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Sous-ensemble et calculs dérivés pour ce site.</p>')
+        o.append('<p>Corpus des revues : articles effectivement publiés de la bibliographie exhaustive ; prépublications, articles soumis, rapports et communications exclus. Le total des six catégories inclut également les articles de conférence A/A* documentés ; le pourcentage Q1 et les tableaux des revues utilisent uniquement les articles de revue. Les variantes historiques de titres (notamment Ground Water/Groundwater et Physical Review E) sont harmonisées. Sources : <a href="https://www.scimagojr.com/">SCImago Journal &amp; Country Rank</a> (données Scopus) ; pour les années couvertes par le jeu ouvert : Dorado, Alayon, Cabacas, Concepcion et Sandig (2026), <a href="https://doi.org/10.5281/zenodo.22954453">Close to the cutoff: boundary proximity, score sensitivity and the year-to-year mobility of SCImago journal quartiles, 2010–2025</a>, données 1999–2025, licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Sous-ensemble et calculs dérivés pour ce site.</p>')
         o.append('<p class="backlink"><a href="bibliographie.html">← Retour à la bibliographie exhaustive</a></p><p class="backlink"><a href="publications-au-fil-du-temps.html">→ Publications au fil du temps</a></p>')
     else:
         o.append(f'<p>Domains are assigned to journals rather than articles. Only Q1 in at least one SJR category in the publication year is retained. Of the {total} articles, {missing} have unavailable rankings; they remain in denominators without being counted as Q1. A dash indicates a journal for which no article has a ranking. Ranks of Q1 articles are calculated in the most favourable category from SJR scores, using average positions for ties; denominators may differ from the portal. Quartiles describe journals rather than individual article quality.</p>')
-        o.append('<p>Corpus: published journal articles from the full bibliography; preprints, submitted papers, reports and conference contributions excluded. Historical title variants (including Ground Water/Groundwater and Physical Review E) are harmonised. Sources: <a href="https://www.scimagojr.com/">SCImago Journal &amp; Country Rank</a> (Scopus data); for years covered by the open dataset: Dorado, Alayon, Cabacas, Concepcion and Sandig (2026), <a href="https://doi.org/10.5281/zenodo.22954453">Close to the cutoff: boundary proximity, score sensitivity and the year-to-year mobility of SCImago journal quartiles, 2010–2025</a>, data 1999–2025, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Subset and derived calculations for this site.</p>')
+        o.append('<p>Journal corpus: published journal articles from the full bibliography; preprints, submitted papers, reports and conference contributions excluded. The six-category total also includes documented A/A* conference papers; Q1 shares and journal tables use only journal articles. Historical title variants (including Ground Water/Groundwater and Physical Review E) are harmonised. Sources: <a href="https://www.scimagojr.com/">SCImago Journal &amp; Country Rank</a> (Scopus data); for years covered by the open dataset: Dorado, Alayon, Cabacas, Concepcion and Sandig (2026), <a href="https://doi.org/10.5281/zenodo.22954453">Close to the cutoff: boundary proximity, score sensitivity and the year-to-year mobility of SCImago journal quartiles, 2010–2025</a>, data 1999–2025, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Subset and derived calculations for this site.</p>')
         o.append('<p class="backlink"><a href="bibliography.html">← Back to the full bibliography</a></p><p class="backlink"><a href="publications-over-time.html">→ Publications over time</a></p>')
     return "\n".join(o)
 
