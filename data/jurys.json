@@ -486,6 +486,19 @@
       "source_kind": "record",
       "url": "https://www.persee.fr/authority/1644703",
       "basis": "activity_records"
+    },
+    {
+      "id": "rusch",
+      "type": "phd",
+      "year": 2010,
+      "name": "Benoît Rusch",
+      "institution": "Université Henri Poincaré – Nancy 1",
+      "role": "rapporteur",
+      "title": "Étude spectroscopique en conditions hydrodynamiques contrôlées du transfert des espèces organiques à l’interface minéral / solution",
+      "source_kind": "jury",
+      "url": "https://docnum.univ-lorraine.fr/public/SCD_T_2010_0028_RUSCH.pdf",
+      "basis": "public",
+      "date": "2010-03-12"
     }
   ],
   "supervision": [
@@ -618,10 +631,10 @@
       "institution": "Université de Rennes 1",
       "role": "cosupervision",
       "collaborators": "Gilles Pinay",
-      "title_kind": "topic",
-      "title": "Groundwater and nitrate cycles in small catchments",
+      "title_kind": "title",
+      "title": "Temporal and spatial structures of denitrification in crystalline aquifers",
       "source_kind": "record",
-      "url": "https://oseren.univ-rennes.fr/condate-eau-projets-collaborations",
+      "url": "https://www.researchgate.net/publication/322581360_Temporal_and_spatial_structures_of_denitrification_in_crystalline_aquifers",
       "basis": "activity_records"
     },
     {
