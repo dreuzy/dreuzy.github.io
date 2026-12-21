@@ -35,13 +35,6 @@
               }
             },
             {
-              "id": "articles-dans-des-revues-a-comite-de-lecture-en-preparation-003",
-              "html": {
-                "fr": "T. Touzeau et al., Functional archetypes of shallow aquifers for sustaining stream low flows: balancing storage and transmissivity. <span class=\"smallcaps\">Comptes Rendus Géoscience — Sciences de la Planète</span>, en préparation.",
-                "en": "T. Touzeau et al., Functional archetypes of shallow aquifers for sustaining stream low flows: balancing storage and transmissivity. <span class=\"smallcaps\">Comptes Rendus Géoscience — Sciences de la Planète</span>, in preparation."
-              }
-            },
-            {
               "id": "articles-dans-des-revues-a-comite-de-lecture-en-preparation-004",
               "html": {
                 "fr": "R. Abhervé et al., Stream networks reveal shallow aquifer transmissivity across European crystalline bedrock headwater catchments. <span class=\"smallcaps\">Geophysical Research Letters</span>, en préparation.",
@@ -83,6 +76,13 @@
             "bib-unnumbered"
           ],
           "entries": [
+            {
+              "id": "articles-dans-des-revues-a-comite-de-lecture-en-preparation-003",
+              "html": {
+                "fr": "T. Touzeau et al., Functional archetypes of shallow aquifers for sustaining stream low flows: balancing storage and transmissivity. <span class=\"smallcaps\">Comptes Rendus Géoscience — Sciences de la Planète</span>, soumis.",
+                "en": "T. Touzeau et al., Functional archetypes of shallow aquifers for sustaining stream low flows: balancing storage and transmissivity. <span class=\"smallcaps\">Comptes Rendus Géoscience — Sciences de la Planète</span>, submitted."
+              }
+            },
             {
               "id": "articles-dans-des-revues-a-comite-de-lecture-articles-soumis-001",
               "html": {
