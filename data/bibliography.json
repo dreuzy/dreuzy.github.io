@@ -162,8 +162,8 @@
             {
               "id": "articles-dans-des-revues-a-comite-de-lecture-articles-publies-001",
               "html": {
-                "fr": "M. Le Mesnil, F. Poirier, L. Aquilina, S. de Foville, A. Gauvain, F. Gresselin, F. Lemarchand, C. Harpet, F. Guibert, J.-R. de Dreuzy (2026), <a href=\"https://doi.org/10.1007/s11625-026-01896-8\" rel=\"noopener\" target=\"_blank\">Rivages Normands 2100: transdisciplinary co-constructed knowledge for land-use adaptation to groundwater rise along Normandy coastline</a>. <span class=\"smallcaps\">Sustainability Science</span>, published online 8 September 2026.<div class=\"pub-meta\"><strong>Autour du projet :</strong> <a href=\"https://oseren.univ-rennes.fr/rivages-normands-2100-articles-de-presse\" rel=\"noopener\" target=\"_blank\">OSERen — articles de presse, interviews et ressources</a></div>",
-                "en": "M. Le Mesnil, F. Poirier, L. Aquilina, S. de Foville, A. Gauvain, F. Gresselin, F. Lemarchand, C. Harpet, F. Guibert, J.-R. de Dreuzy (2026), <a href=\"https://doi.org/10.1007/s11625-026-01896-8\" rel=\"noopener\" target=\"_blank\">Rivages Normands 2100: transdisciplinary co-constructed knowledge for land-use adaptation to groundwater rise along Normandy coastline</a>. <span class=\"smallcaps\">Sustainability Science</span>, published online 8 September 2026.<div class=\"pub-meta\"><strong>Project context:</strong> <a href=\"https://oseren.univ-rennes.fr/rivages-normands-2100-articles-de-presse\" rel=\"noopener\" target=\"_blank\">OSERen — press coverage, interviews and resources</a></div>"
+                "fr": "M. Le Mesnil, F. Poirier, L. Aquilina, S. de Foville, A. Gauvain, F. Gresselin, F. Lemarchand, C. Harpet, F. Guibert, J.-R. de Dreuzy (2026), <a href=\"https://doi.org/10.1007/s11625-026-01896-8\" rel=\"noopener\" target=\"_blank\">Rivages Normands 2100: transdisciplinary co-constructed knowledge for land-use adaptation to groundwater rise along Normandy coastline</a>. <span class=\"smallcaps\">Sustainability Science</span>, 21, 3335–3353.<div class=\"pub-meta\"><strong>Autour du projet :</strong> <a href=\"https://oseren.univ-rennes.fr/rivages-normands-2100-articles-de-presse\" rel=\"noopener\" target=\"_blank\">OSERen — articles de presse, interviews et ressources</a></div>",
+                "en": "M. Le Mesnil, F. Poirier, L. Aquilina, S. de Foville, A. Gauvain, F. Gresselin, F. Lemarchand, C. Harpet, F. Guibert, J.-R. de Dreuzy (2026), <a href=\"https://doi.org/10.1007/s11625-026-01896-8\" rel=\"noopener\" target=\"_blank\">Rivages Normands 2100: transdisciplinary co-constructed knowledge for land-use adaptation to groundwater rise along Normandy coastline</a>. <span class=\"smallcaps\">Sustainability Science</span>, 21, 3335–3353.<div class=\"pub-meta\"><strong>Project context:</strong> <a href=\"https://oseren.univ-rennes.fr/rivages-normands-2100-articles-de-presse\" rel=\"noopener\" target=\"_blank\">OSERen — press coverage, interviews and resources</a></div>"
               }
             },
             {
@@ -1187,6 +1187,13 @@
               "html": {
                 "fr": "B. Béchet, J.-L. Bertrand, K. Chancibault, A. Charlot, E. Chevassus-Lozza, F. Cominelli, J.-R. de Dreuzy, et al. (2026), <a class=\"bib-link\" href=\"https://insu.hal.science/insu-05461869/document\">L’avenir de la ressource en eau face aux changements climatiques dans les Pays de la Loire</a>, GIEC Pays de la Loire, vol. 2, 88 p.",
                 "en": "B. Béchet, J.-L. Bertrand, K. Chancibault, A. Charlot, E. Chevassus-Lozza, F. Cominelli, J.-R. de Dreuzy, et al. (2026), <a class=\"bib-link\" href=\"https://insu.hal.science/insu-05461869/document\">L’avenir de la ressource en eau face aux changements climatiques dans les Pays de la Loire</a>, GIEC Pays de la Loire, vol. 2, 88 p."
+              }
+            },
+            {
+              "id": "rapports-et-autres-publications-entries-013",
+              "html": {
+                "fr": "M. Ricau, J.-R. de Dreuzy, H. Budzinski, H. Fenet, A. Togola (2025), <a class=\"bib-link\" href=\"https://www.onewater.fr/sites/websites/www.onewater.fr/files/documents/2026-09/Synth%C3%A8se%20atelier%20Strasbourg%20VF%20(1).pdf\">PC4 Empreinte et Sentinelle — Synthèse Workshop 2</a>, atelier de Strasbourg, 20–21 novembre 2025, livrable de phase 1, 24 novembre 2025, OneWater – Eau Bien Commun, 18 p.",
+                "en": "M. Ricau, J.-R. de Dreuzy, H. Budzinski, H. Fenet, A. Togola (2025), <a class=\"bib-link\" href=\"https://www.onewater.fr/sites/websites/www.onewater.fr/files/documents/2026-09/Synth%C3%A8se%20atelier%20Strasbourg%20VF%20(1).pdf\">PC4 Empreinte et Sentinelle — Synthèse Workshop 2</a>, Strasbourg workshop, 20–21 November 2025, phase 1 deliverable, 24 November 2025, OneWater – Eau Bien Commun, 18 pp."
               }
             },
             {
