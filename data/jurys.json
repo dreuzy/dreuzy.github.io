@@ -170,6 +170,19 @@
       "basis": "activity_records"
     },
     {
+      "id": "mallik",
+      "type": "phd",
+      "year": 2026,
+      "name": "Amita Prajna Mallik",
+      "institution": "Institut de physique du globe de Paris (IPGP), Paris",
+      "role": "examiner",
+      "title": "Resolving multiscale controls on solute transport in the critical zone using high-frequency stream chemistry and Chlorine stable isotopes",
+      "source_kind": "cv",
+      "url": null,
+      "basis": "activity_records",
+      "date": "2026-12-14"
+    },
+    {
       "id": "boura",
       "type": "phd",
       "year": 2025,
