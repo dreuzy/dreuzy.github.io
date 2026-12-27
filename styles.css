@@ -1040,7 +1040,7 @@ a {
   .result-hero,
   .result-figure-split,
   .result-figure-split.reverse {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.4rem;
   }
   .result-figure-split.reverse > div,
@@ -1087,12 +1087,13 @@ a {
   }
   .result-hero h1 {
     font-size: 2.35rem;
+    overflow-wrap: anywhere;
   }
   .home-highlights,
   .collaboration-grid,
   .outreach-gallery,
   .bibliography-tools {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
