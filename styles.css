@@ -479,6 +479,9 @@ a {
 .wide-figure img {
   max-height: none;
 }
+#cheze .wide-figure img {
+  height: auto;
+}
 .bib-toc {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
